@@ -1,5 +1,91 @@
 // 每条为一个可检索条目。部分常见商品名和产区名称也收作入口，正文注明其含义。
 const references = {
+  fuxian: ["陕西地方志 · 富县", "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/sxdelpdf/dyas_16203/202105/P020240923627201928074.pdf#page=135"],
+  liuwang: ["青岛西海岸新区 · 六汪镇", "https://www.xihaian.gov.cn/ywdt/jzdt/202508/t20250821_10069708.shtml"],
+  qingyang: ["中新网 · 庆阳宁县", "https://www.gs.chinanews.com.cn/news/2024/11-01/376193.shtml"],
+  gaizhou: ["辽宁省政府 · 盖州苹果", "https://www.ln.gov.cn/web/ywdt/qsgd/ass_2_1/2026102309302128027/index.shtml"],
+  xiangshui: ["响水县政府 · 运河镇", "https://www.xiangshui.gov.cn/art/2024/10/31/art_9590_4249790.html"],
+  xiaojinGold: ["小金县政府 · 金冠采收", "https://xiaojin.gov.cn/xjxrmzf/c100052/202509/361b5c79322d43fe9966350259521d55.shtml"],
+  luochuan: ["洛川苹果气象科技小院", "https://sn.people.com.cn/n2/2026/1119/c186331-41754943.html"],
+  luochuanFruit: ["农业农村部 · 洛川苹果", "https://nmfsj.moa.gov.cn/xwzx_25646/ywjj/201809/t20180913_6157260.htm"],
+  baota: ["陕西 · 宝塔山地果园", "https://dva.hlj.gov.cn/dva/c111601/202609/c00_31976786.shtml"],
+  liquan: ["礼泉果业报道", "https://nync.ln.gov.cn/nync/index/nyyw/zsqgnyxxlb/2024110614244654719/index.shtml"],
+  fengxian: ["宝鸡市农业农村局 · 凤县", "https://nyncj.baoji.gov.cn/zzzb/xqdt/202401/t20240129_811732.html"],
+  qixia: ["烟台市政府 · 栖霞", "https://www.yantai.gov.cn/art/2025/11/4/art_43277_3295022.html"],
+  wendeng: ["威海市政府 · 文登苹果", "https://www.weihai.gov.cn/art/2026/7/28/art_100244_6508885.html"],
+  yiyuan: ["淄博市商务局 · 沂源红", "https://boftec.zibo.gov.cn/cec/charm/detail?charmid=921"],
+  jingning: ["静宁县政府 · 余湾乡", "https://www.gsjn.gov.cn/xwzx/xzdt/art/2026/art_8c1aa17f4e1248b8ae693cf43341ca66.html"],
+  jingchuan: ["平凉市 · 泾川采收", "https://lycy.pingliang.gov.cn/xwzx/xqkx/jc/art/2026/art_40ff0c2bc7834071a56483e835efba92.html"],
+  qinan: ["甘肃政务服务网 · 王窑", "https://zwfw.gansu.gov.cn/qinan/tsfw/qwntcpszhzt/xzzt/wyz6687/art/2024/art_3468f7b3ca0448f7b684d4533908f1bb.html"],
+  gongliu: ["伊犁州政府 · 巩留示范园", "https://www.xjyl.gov.cn/xjylz/c112426/202508/98399a344f384dda84b353a20d4de7db.shtml"],
+  lingbaoFruit: ["灵宝市政府 · 故县镇果园", "https://www.lingbao.gov.cn/16019/2026/4/2249466.html"],
+  yucheng: ["虞城 · 镇里固乡", "https://www.hnzwfw.gov.cn/zlgx/detail.html?region=zlgx"],
+  neiqiu: ["河北富岗山庄种植报道", "https://lyj.hunan.gov.cn/tslm_71206/lysc/scxx/201512/t20151227_2690929.html"],
+  shunping: ["中国雄安 · 顺平果园", "https://www.xiongan.gov.cn/2019-09/19/c_1210285424.htm"],
+  changping: ["北京市园林绿化局 · 昌平", "https://yllhj.beijing.gov.cn/zwgk/zwxx/202610/t20261023_4915564.shtml"],
+  shanhetun: ["国家林草局 · 山河屯林区", "https://www.forestry.gov.cn/c/www/stzszl/507859.jhtml"],
+  zhaotong: ["云南日报 · 昭通", "https://www.ynxc.gov.cn/html/2024/jicengjichugongzuochuangxin_1104/3016693.html"],
+  xiaojin: ["小金县政府 · 小金苹果", "https://www.xiaojin.gov.cn/xjxrmzf/c101899/202606/18e9478ede0842fc8bca0970f515afd5.shtml"],
+  jiuzhai: ["九寨沟县政府 · 白河乡", "https://www.jzg.gov.cn/jzgrmzf/c100051/202510/4c120bcc4526498dac2dfc886d01b878.shtml"],
+  dashahe: ["江苏省委新闻网 · 丰县", "https://www.zgjssw.gov.cn/jicengdangjian/nongcun/202612/t20261209_8600664.shtml"],
+  minhe: ["青海新闻网 · 民和", "https://www.qhnews.com/newscenter/system/2024/10/20/030291591.shtml"],
+  hualong: ["青海新闻网 · 化隆", "https://www.qhnews.com/newscenter/system/2026/10/14/030621661.shtml"],
+  xinnong: ["沈阳市地方标准 · 新农寒富", "https://scj.shenyang.gov.cn/zwgk/fdzdgknr/bzhgz/202212/P020221206570162364902.pdf#page=6"],
+  aksuArea: ["国家知识产权局 · 阿克苏苹果", "https://www.cnipa.gov.cn/module/download/downfile.jsp?classid=0&filename=51a1425dc0bf4b90a927d4f75ac631c0.pdf&showname=2.+%E5%8C%97%E6%99%AF%E6%9F%BF%E5%AD%90%E7%AD%8955%E4%B8%AA%E5%9C%B0%E7%90%86%E6%A0%87%E5%BF%97%E4%BA%A7%E5%93%81%E4%BF%9D%E6%8A%A4%E8%A6%81%E6%B1%82.pdf#page=160"],
+  gi131: ["国家地理标志资料 · 第 131 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=131"],
+  gi161: ["国家地理标志资料 · 第 161 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=161"],
+  gi209: ["国家地理标志资料 · 第 209 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=209"],
+  gi283: ["国家地理标志资料 · 第 283 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=283"],
+  gi338: ["国家地理标志资料 · 第 338 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=338"],
+  gi3649: ["国家地理标志资料 · 第 3649 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3649"],
+  gi3709: ["国家地理标志资料 · 第 3709 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3709"],
+  gi3727: ["国家地理标志资料 · 第 3727 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3727"],
+  gi3925: ["国家地理标志资料 · 第 3925 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3925"],
+  gi3934: ["国家地理标志资料 · 第 3934 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3934"],
+  gi3992: ["国家地理标志资料 · 第 3992 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=3992"],
+  gi4123: ["国家地理标志资料 · 第 4123 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=4123"],
+  gi4163: ["国家地理标志资料 · 第 4163 页", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=4163"],
+  gi13: ["地理标志保护要求 · 第 13 页", "https://www.hunan.gov.cn/zqt/zcsd/202504/33641786/files/1cb140306d134f4a9a80b1ff50ed35e5.pdf#page=13"],
+  gi95: ["地理标志保护要求 · 第 95 页", "https://www.hunan.gov.cn/zqt/zcsd/202504/33641786/files/1cb140306d134f4a9a80b1ff50ed35e5.pdf#page=95"],
+  gi98: ["地理标志保护要求 · 第 98 页", "https://www.hunan.gov.cn/zqt/zcsd/202504/33641786/files/1cb140306d134f4a9a80b1ff50ed35e5.pdf#page=98"],
+  gi243: ["地理标志保护要求 · 第 243 页", "https://www.hunan.gov.cn/zqt/zcsd/202504/33641786/files/1cb140306d134f4a9a80b1ff50ed35e5.pdf#page=243"],
+  qinxiu: ["陕西省林木良种名录 · 秦秀", "https://lyj.shaanxi.gov.cn/zfxxgk/fdzdgknr/zcwj/xzgfxwj/202303/P020230329547073912559.pdf#page=35"],
+  huahong: ["中国农业科学院 · 华红", "https://cast.caas.cn/kj/pztj/242659.html"],
+  huajin: ["中国农业科学院 · 华金", "https://caas.cn/xwzx/kyhd/18dc4e6a70d2450e9a8879fd843cb1a8.htm"],
+  hongro: ["韩国茂朱郡 · 红露", "https://tour.muju.go.kr/apple/contents.do?key=693"],
+  sansa: ["日本农研机构 · 珊夏", "https://www.naro.go.jp/laboratory/nifts/kih/apple_cat/post_6.html"],
+  senshu: ["日本农林水产省 · 千秋", "https://www.hinshu2.maff.go.jp/vips/cmm/apCMM112.aspx?LANGUAGE=Japanese&TOUROKU_NO=42"],
+  shinsekai: ["日本农林水产省 · 新世界", "https://www.hinshu2.maff.go.jp/vips/cmm/apCMM112.aspx?LANGUAGE=Japanese&TOUROKU_NO=1564"],
+  gunma: ["日本群马县 · 育成品种", "https://www.pref.gunma.jp/page/9146.html"],
+  huamei: ["中国农业科学院 · 华美", "https://caas.cn/kxyj/kjjl/sbjjcg/c7e473003b304bb0b19132b1b9c06f7f.htm"],
+  yanqing: ["国家知识产权局 · 延庆国光", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=1"],
+  weining: ["人民网 · 贵州威宁", "https://gz.people.com.cn/n2/2026/1022/c399339-41729819.html"],
+  tongliao: ["通辽市林业和草原局 · 塞外红", "https://lcj.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/jytabl/202509/t20250908_984846.html"],
+  kailu: ["通辽市人民政府 · 开鲁鸡心果", "https://www.tongliao.gov.cn/zjtl/fztl/cyjj/202301/t20230118_552295.html"],
+  dongfeng: ["东丰县人民政府 · 大阳镇小苹果", "https://www.dongfeng.gov.cn/jrdf/xzdt/202609/t20260930_748831.html"],
+  mudanjiang: ["国家知识产权局 · 牡丹江龙丰苹果", "https://www.cnipa.gov.cn/attach/0/20250826010509.pdf#page=727"],
+  syau: ["沈阳农业大学 · 寒富", "https://yyxy.syau.edu.cn/info/1094/1908.htm"],
+  tieling: ["辽宁省农业农村厅 · 铁岭寒富", "https://nync.ln.gov.cn/nync/index/nyyw/zsqsnyxxlb/96C725CFAA1F439A86B2E3004C7FD812/index.shtml"],
+  chaoyang: ["朝阳市双塔区 · 寒富采摘", "https://www.lnst.gov.cn/html/CYSTQ/202510/0175976644537740.html"],
+  huarui: ["郑州果树研究所 · 华瑞", "https://zfri.caas.cn/xpz/pgxpzjs/114209.htm"],
+  forest: ["国家林木良种名录 · 华瑞", "https://www.gov.cn/zhengce/zhengceku/2018-12/31/5437535/files/a0664a57616844c0a1a24934359ebdd1.pdf#page=5"],
+  summer: ["郑州果树研究所 · 新品种资料", "https://zfri.caas.cn/zzjg/szkt/gszzglyjzx/pgzzgl/xpzxjz/"],
+  lingbao: ["郑州果树研究所 · 灵宝观摩会", "https://zfri.caas.cn/xwzx/snxw/bdedbcec237a4653b7d30c8529811939.htm"],
+  qinyue: ["西北农林科技大学 · 秦月", "https://news.nwsuaf.edu.cn/mtwx/84514.htm"],
+  bramley: ["英国国家果树种质资源库 · 布拉姆利", "https://nationalfruitcollection.org.uk/full2.php?fruit=apple&id=714"],
+  cox: ["英国国家果树种质资源库 · 考克斯橙苹", "https://www.nationalfruitcollection.org.uk/full2.php?acc4=2000008"],
+  rhs: ["英国皇家园艺学会 · 考克斯橙苹", "https://www.rhs.org.uk/plants/55628/malus-domestica-coxs-orange-pippin-d/details"],
+  mn: ["明尼苏达大学 · 苹果品种与采收", "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"],
+  oregon: ["俄勒冈州立大学 · 采收期表", "https://extension.oregonstate.edu/sites/default/files/catalog/auto/FS147.pdf#page=3"],
+  cau: ["中国农业大学 · 苹果消费提示", "https://news.cau.edu.cn/mtndnew/6d7b542d3096425c836490198e079e02.htm"],
+  suizhong: ["辽宁省人民政府 · 绥中鲁丽", "https://www.ln.gov.cn/web/ywdt/qsgd/ass_2_1/2026091409074045934/index.shtml"],
+  baishui: ["西北农林科技大学 · 白水采收", "https://news.nwsuaf.edu.cn/mtwx/648147562ed9486ba637a839d9628348.htm"],
+  yichuan: ["全国政协 · 宜川苹果", "https://www.cppcc.gov.cn/zxxw/yw/tpyw/202607/t20260703_886916.html"],
+  pinehaven: ["新西兰松园果园 · 采收日历", "https://www.pinehavenorchards.co.nz/harvest-calendar.html"],
+  tg: ["新西兰 T&G · 苹果采收", "https://tandg.global/tg-celebrates-strong-start-to-2025-jazz-apple-harvest/"],
+  envyReport: ["T&G · 爱妃首批采收", "https://tandg.global/wp-content/uploads/2024/02/FY23_TGG_AnnualReport_web.pdf#page=15"],
+  rockit: ["乐淇 · 新西兰果园", "https://www.rockitapple.com/rocking-into-our-biggest-harvest-yet/"],
+  opal: ["欧泊 · 种植地", "https://www.opalapples.com/growing-opal/"],
   aomori: ["青森县苹果对策协议会", "https://www.aomori-ringo.or.jp/variety/"],
   names: ["陕西师范大学 · 苹果别名表", "https://fvp.snnu.edu.cn/info/1975/1271.htm"],
   aksu: ["中国供销合作网 · 阿克苏苹果", "https://www.chinacoop.gov.cn/news.html?aid=1799681"],
@@ -20,7 +106,7 @@ const references = {
 };
 
 const apples = [];
-// 配图编号对应三张水彩画各自的十二个格子。展示顺序单独排列。
+// 配图编号对应五张水彩画各自的十二个格子。展示顺序单独排列。
 function variety(paint, id, name, english, aliases, colors, traits, intro, taste, sources, keywords = "") {
   apples.push({
     paint: paint - 1, id, name, english, aliases, colors, tags: traits.split(" "),
@@ -30,8 +116,8 @@ function variety(paint, id, name, english, aliases, colors, traits, intro, taste
 }
 
 variety(1, "fuji", "红富士", "Fuji", "富士、红富士苹果", "红色", "脆甜 多汁",
-  "红色果皮上常有细密的浅色条纹。富士由国光和元帅杂交而来，红富士是其中上色较红的一类。阿克苏常说的“冰糖心”，也常见于红富士。",
-  "第一口先听到清脆的断裂声，接着是满口果汁。甜味很足，末尾有一点清淡的酸。", "wa:fuji aomori aksu", "阿克苏冰糖心 新疆 烟台 洛川 糖心 冰糖芯 hongfushi");
+  "红色果皮上常有细密的浅色条纹。富士由国光和元帅杂交而来，红富士是其中上色较红的一类。本图鉴把红将军、沂源红等富士系苹果归在这里。阿克苏常说的“冰糖心”，也常见于红富士。",
+  "第一口先听到清脆的断裂声，接着是满口果汁。甜味很足，末尾有一点清淡的酸。", "wa:fuji aomori aksu gi243 yiyuan", "阿克苏冰糖心 糖心 冰糖芯 hongfushi 烟富 烟富8号 烟富6号 长富2号 红将军 弘前富士 沂源红 盐源丑苹果");
 variety(2, "golden-delicious", "金冠", "Golden Delicious", "黄元帅、金帅、黄香蕉、黄蕉", "黄色", "香甜 细腻",
   "从浅绿黄到金黄，薄薄的果皮上散着小点。黄元帅和黄香蕉都是它的老名字，许多品种的家谱里也能找到金冠。",
   "新鲜时轻脆，熟透后肉质更柔和。蜜一样的甜味里藏着淡淡的香料气息，烤熟后香气更加明显。", "wa:golden-delicious names", "黄金帅 金帅 黄苹果 金苹");
@@ -62,7 +148,7 @@ variety(14, "ruixue", "瑞雪", "Ruixue", "瑞雪苹果", "绿色 黄色", "酸�
 variety(15, "qincui", "秦脆", "Qincui", "秦脆苹果", "红色", "脆甜 多汁",
   "在陕西选育，长富 2 号和蜜脆是它的双亲。红色条纹下面，是淡黄色的果肉。",
   "咬开时脆得干净利落，果汁充沛，甜里有酸。和蜜脆放在一起尝，可以比较两者果肉断开的感觉。", "qincui", "陕西 酸甜 爆汁");
-variety(20, "venus-gold", "维纳斯黄金", "Venus Gold", "黄金维纳斯、威海金", "黄色", "脆甜 浓香",
+variety(20, "venus-gold", "维纳斯黄金", "Venus Gold", "黄金维纳斯、威海金、Weihai Gold", "黄色", "脆甜 浓香",
   "这个金黄色的长圆苹果也叫威海金。果顶常有浅浅的棱，切开后果肉也是淡黄色的。",
   "甜香很突出，果酸轻。咬上一口，细脆的果肉里满是汁水，咽下去还能闻到香味。", "venus weihai", "山东 低酸 多汁 黄金苹果");
 variety(16, "ruixianghong", "瑞香红", "Ruixianghong", "瑞香红苹果", "红色", "浓香 酸甜",
@@ -137,5 +223,138 @@ variety(34, "empire", "帝国", "Empire", "帝国苹果", "红色", "酸甜 清�
 variety(35, "cortland", "科特兰", "Cortland", "考特兰、科特兰苹果", "红色", "多汁 细嫩",
   "宽圆的苹果，红皮下藏着雪白的果肉。切开后颜色变化比较慢，很适合做水果沙拉。",
   "肉质柔嫩多汁，甜味里藏着一点酸。切片后和偏硬的苹果放在一起，口感的反差很有意思。", "ny:cortland", "酸甜 沙拉");
+variety(37, "saiwaihong", "塞外红", "Saiwaihong", "鸡心果、锦绣海棠", "红色", "酸甜 小巧",
+  "通辽选育的耐寒小苹果，个头小到能放进口袋。在内蒙古开鲁，果农也常叫它鸡心果。锦绣海棠是它的另一个名字。",
+  "果皮很薄，咬开就能尝到细嫩多汁的果肉。闻起来香甜，入口有一点酸，把甜味衬得更清楚。", "tongliao kailu dongfeng", "内蒙古 通辽 开鲁 小苹果 脆甜 多汁 鸡心苹果 jixinguo jinxiuhaitang");
+variety(38, "jinyu", "金玉", "Jinyu", "金玉苹果", "黄色", "酸甜 小巧",
+  "郑州果树研究所用华美和红露育成的夏苹果。小小一颗，果身修长，果皮光滑金黄，切开能看见黄白色的果肉。",
+  "个头小，咬起来却很有劲。果肉脆，甜里透着酸，嚼完还有一缕清香。", "summer lingbao", "河南 灵宝 早熟 迷你 小苹果 清脆 夏苹果");
+variety(39, "longfeng", "龙丰", "Longfeng", "龙丰果、龙丰苹果", "红色", "脆甜 多汁",
+  "东北果园里常见的红色小苹果，果身圆润。除了黑龙江牡丹江，在吉林东丰的果园里也能看到它和鸡心果一起挂满枝头。",
+  "果肉紧实，脆生生的。小小的一口就有不少汁水，甜味里还带着一点清爽的酸。", "dongfeng mudanjiang", "东北 吉林 牡丹江 黑龙江 小苹果 东丰 酸甜");
+variety(40, "hanfu", "寒富", "Hanfu", "寒富苹果", "红色", "清甜 多汁",
+  "沈阳农业大学用东光和富士杂交选育的耐寒苹果。它能适应北方冷凉的气候，在辽宁铁岭能看到大颗红果缀满枝头。",
+  "果肉饱含汁水，入口是清爽的甜。咬一口后先别急着吃下一口，还能闻到淡淡的果香。", "syau tieling chaoyang", "辽宁 铁岭 沈阳 东北 耐寒 大苹果");
+variety(41, "huarui", "华瑞", "Huarui", "华瑞苹果", "红色 黄色", "酸甜 浓香",
+  "在郑州，暑气正盛时就能采收华瑞。它的果形从扁圆到近圆，绿黄底色上晕着大片鲜红，有时还能看到一小块浅色的果肩。",
+  "先是松脆的咬感，接着果汁和香气一起涌出来。果肉细，甜味和酸味都很鲜明。", "huarui forest", "河南 郑州 早熟 夏苹果 多汁 松脆");
+variety(42, "qinyue", "秦月", "Qinyue", "秦月苹果", "红色", "酸甜 多汁",
+  "陕西选育的鲜红苹果，大小和嘎啦相近。有的近圆，有的向果底渐渐收窄。在渭北，南部的果子通常先熟。",
+  "黄白色的果肉细而脆，咬开时能听到利落的一声响。汁水很足，酸和甜在嘴里慢慢融在一起。", "qinyue", "陕西 渭北 清脆 细脆");
+variety(43, "bramley", "布拉姆利", "Bramley’s Seedling", "Bramley", "绿色 红色", "酸爽 紧实",
+  "英国诺丁汉郡南威尔出名的烹饪苹果。大个头，略扁，果形常不太规整。黄绿色果皮上有时会浮出一抹红色。",
+  "果肉紧实，酸味十分鲜明。做苹果馅时，可以尝一尝加糖前后的差别，看看自己喜欢保留多少果酸。", "bramley", "英国 烘焙 酸味 绿苹果 布拉姆利苹果");
+variety(44, "cox-orange-pippin", "考克斯橙苹", "Cox’s Orange Pippin", "Cox、Cox Orange、Cox Orange Pippin", "红色 黄色", "浓香 多汁",
+  "英国的老品种，名字里的 Cox 来自培育它的理查德·考克斯。仔细看，会发现黄绿色的底子上叠着橙红的晕和一道道红纹。",
+  "甜味和果汁都很足。细嚼几下，浓郁的果香里还带着一股像坚果的香气。", "cox rhs", "英国 坚果 香甜 考克斯");
+variety(45, "shinano-sweet", "信浓甜", "Shinano Sweet", "シナノスイート", "红色", "脆甜 多汁",
+  "日本长野用富士和津轻杂交育成的红苹果，青森也有栽培。果皮上有深浅相间的红色条纹。",
+  "咬开果肉轻脆，汁水多得几乎要滴下来。甜味很明显，靠近刚切好的果面，还能闻到清新的香气。", "aomori", "日本 长野 青森 信濃甜 香甜");
+variety(46, "honeygold", "蜜金", "Honeygold", "蜜金苹果", "黄色 绿色", "脆甜 多汁",
+  "在美国明尼苏达州种植的中等大小苹果，果皮从黄绿到金黄色都有。除了鲜吃，当地也用它来做甜点。",
+  "果肉脆，咬下去有充沛的果汁。试着把它和一片澳洲青苹放在一起尝，会更容易察觉蜜金的甜。", "mn", "美国 明尼苏达 黄绿 蜜金 honey gold");
+variety(47, "hokuto", "北斗", "Hokuto", "北斗苹果", "红色", "酸甜 多汁",
+  "日本青森育成的大苹果，富士是它的母本。果皮带着红色条纹，切开时，果心附近有机会看到半透明的蜜状区域。",
+  "果肉细密，汁水丰沛。甜味和果酸相互衬托，切成稍厚的片，更能尝出它扎实的质地。", "aomori", "日本 青森 蜜心 糖心 大苹果");
+variety(48, "sweet-sixteen", "甜十六", "Sweet Sixteen", "甜十六苹果", "红色", "脆甜 浓香",
+  "美国明尼苏达州的苹果，个头中等到偏大。果皮有的带着一条条红纹，有的像整片刷上了玫瑰红。",
+  "咬开时脆而多汁，甜味很足。特别的是那股香气，让人想到樱桃糖和一点暖暖的香料味。", "mn", "美国 明尼苏达 樱桃 香料 多汁 高甜 Sweet16");
+
+variety(49, "qinxiu", "秦秀", "Qinxiu", "秦秀苹果", "绿色 黄色", "酸甜 多汁",
+  "和秦脆一样，双亲是蜜脆与长富 2 号。秦秀个头较大，果身近圆柱形，不套袋时果皮黄绿，果点小得不容易看清。",
+  "浅黄色的果肉咬起来很脆，汁水多，酸甜匀称。最后留在口中的是一股清香。", "qinxiu qincui", "陕西 渭北 清脆 清香");
+variety(50, "huahong", "华红", "Huahong", "华红苹果", "红色", "酸甜 多汁",
+  "中国农科院果树研究所用金冠和惠育成的苹果。果形修长，黄绿底色上有时像铺着红霞，有时整颗都红了。",
+  "浅黄色果肉松脆，咬开能尝到充足的果汁。果酸不抢味，细嚼还有一丝香气。", "huahong", "辽宁 兴城 松脆");
+variety(51, "huajin", "华金", "Huajin", "华金苹果", "绿色 黄色", "清脆 多汁",
+  "果肩宽，靠近底部收窄。华金的黄绿色果皮光滑，和同样是黄色系的金冠摆在一起，可以留意两者表面果锈的差别。",
+  "果肉细脆，第一口就能尝到果汁。甜里带酸，味道清爽。", "huajin", "辽宁 兴城 酸甜");
+variety(52, "hongro", "红露", "Hongro", "홍로", "红色", "香甜 多汁",
+  "韩国育成的苹果，果身偏长，深红色的条纹下是白色果肉。贵州威宁的果园里也有种植。",
+  "肉质紧密，咬开后果汁丰富。甜味明显，又有一点果酸，让口感更清爽。", "hongro weining", "韩国 威宁 贵州 紧实 honglu");
+variety(53, "sansa", "珊夏", "Sansa", "さんさ", "红色", "酸甜 细腻",
+  "略小的圆锥形苹果，颜色从红到鲜红不等。名字来自日本盛冈的夏日舞蹈。当地的珊夏比津轻略早成熟。",
+  "白色果肉很细密，软硬适中。先尝一小块，再和津轻对比，能感受到珊夏里的那股果酸。", "sansa", "日本 盛冈 岩手 shanxia");
+variety(54, "senshu", "千秋", "Senshu", "千秋苹果", "红色", "酸甜 多汁",
+  "在日本秋田育成，果形近圆，即使大部分果皮已经变红，果梗周围仍可能留着一圈绿色。",
+  "黄白色的果肉细密而脆，汁水充足，甜味和酸味都适中。", "senshu", "秋田 日本 清脆 千秋 sensyu qianqiu");
+variety(55, "shinsekai", "新世界", "Shinsekai", "新世界苹果", "红色", "低酸 多汁",
+  "富士和赤城的后代，来自日本群马县。个头饱满，果皮深红，切开有时可以看到半透明的蜜状区域。",
+  "白色果肉紧实，汁水充盈。酸味轻，适中的甜味很容易尝出来。", "shinsekai gunma", "日本 群马 蜜心 糖心 紧实 xinshijie");
+variety(56, "huaxing", "华星", "Huaxing", "华星苹果", "红色 黄色", "浓香 酸甜",
+  "藤牧一号和嘎啦育出的夏苹果，果身近圆，鲜红色覆盖大半个果面，还能看到绿黄色的底子。",
+  "果皮稍厚，果肉却有利落的脆劲。甜和酸都能尝到，果香也很浓。", "summer", "河南 郑州 清脆 夏苹果");
+variety(57, "miyu", "蜜玉", "Miyu", "蜜玉苹果", "红色 粉色", "酸甜 多汁",
+  "和金玉一样，双亲是华美和红露。蜜玉是长圆锥形的早熟苹果，光滑的果皮上有粉红或红色的条纹、色块。",
+  "淡黄色果肉咬起来松脆，汁水充足，酸甜里带着一缕清香。", "summer", "河南 郑州 松脆 早熟 夏苹果");
+variety(58, "hongcuibao", "红脆宝", "Hongcuibao", "红脆宝苹果", "红色", "小巧 多汁",
+  "小巧的卵圆形苹果，黄绿底色上铺着一大片浓红。它和红珍珠的双亲都是藤牧一号与嘎啦。",
+  "咬开时松脆，果汁多，酸和甜很协调。即使存放一段时间，也不容易变得粉沙。", "summer", "河南 郑州 酸甜 松脆 早熟 小苹果");
+variety(59, "hongzhenzhu", "红珍珠", "Hongzhenzhu", "红珍珠苹果", "红色 黄色", "小巧 浓香",
+  "卵圆形的小苹果，一面泛红，另一面还透着黄绿。果梗周围偶尔能看到一点像磨砂一样的果锈。",
+  "入口脆，汁水多。和同样小巧的红脆宝相比，红珍珠的甜香尤其明显。", "summer", "河南 郑州 脆甜 酸甜 多汁 小苹果");
+variety(60, "huamei", "华美", "Huamei", "华美苹果", "红色 黄色", "酸甜 多汁",
+  "郑州果树研究所用嘎啦和华帅育成的早熟品种。果面光滑，大半是鲜红色，剩下的地方露出淡黄色。",
+  "黄白色的果肉细而松脆，汁水丰盈。酸甜交织，咽下后还能闻到轻轻的果香。", "huamei", "河南 郑州 早熟 松脆");
+
+// 同一品种在各地的采收时间不同。每条只举一地，找不到采收依据时只列产区。
+function harvest(ids, region, period, source) {
+  for (const id of ids.split(" ")) {
+    const apple = apples.find(item => item.id === id);
+    apple.region = region;
+    apple.period = period;
+    if (source && !apple.sources.includes(source)) apple.sources.push(source);
+  }
+}
+harvest("fuji orin gunma-meigetsu shinano-gold hokuto", "日本青森", "10 月下旬至 11 月上旬");
+harvest("tsugaru", "日本青森", "9 月上中旬");
+harvest("shinano-sweet", "日本青森", "10 月上中旬");
+harvest("jonathan sekai-ichi", "日本青森", "10 月中旬");
+harvest("jonagold", "日本青森", "10 月中下旬");
+harvest("mutsu", "日本青森", "10 月中旬至 11 月上旬");
+harvest("kinsei", "日本青森", "11 月上中旬");
+harvest("golden-delicious mcintosh", "美国俄勒冈州胡德河谷下游", "9 月中旬", "oregon");
+harvest("granny-smith", "美国俄勒冈州胡德河谷下游", "10 月下旬", "oregon");
+harvest("gala", "美国俄勒冈州胡德河谷下游", "8 至 9 月", "oregon");
+harvest("red-delicious cosmic-crisp empire", "美国俄勒冈州胡德河谷下游", "9 至 10 月", "oregon");
+harvest("pink-lady braeburn", "美国俄勒冈州胡德河谷下游", "10 月中旬", "oregon");
+harvest("honeycrisp", "美国明尼苏达州", "9 月下旬", "mn");
+harvest("cortland", "美国明尼苏达州", "9 月下旬至 10 月上旬", "mn");
+harvest("honeygold", "美国明尼苏达州", "10 月上旬");
+harvest("sweet-sixteen", "美国明尼苏达州", "9 月中下旬");
+harvest("bramley", "英国肯特郡布罗格代尔", "10 月上旬");
+harvest("cox-orange-pippin", "英国肯特郡布罗格代尔", "9 月下旬");
+harvest("huaniu", "甘肃天水", "9 月下旬", "cau");
+harvest("ruixue ruiyang ruixianghong", "陕西白水", "10 月", "baishui");
+harvest("qincui", "陕西宜川", "9 月", "yichuan");
+harvest("qinyue", "陕西渭北高原", "南部 8 月底，中部 9 月上中旬");
+harvest("venus-gold", "山东威海", "10 月下旬至 11 月上中旬");
+harvest("luli", "辽宁绥中", "8 月下旬起", "suizhong");
+harvest("qinguan", "中国农科院品种资料", "10 月中下旬");
+harvest("ralls-janet", "北京延庆", "10 月 20 日后", "yanqing");
+harvest("huashuo", "河南 · 郑州果树研究所资料", "8 月初", "summer");
+harvest("huarui", "河南郑州", "7 月下旬");
+harvest("jinyu", "河南灵宝 · 郑州果树研究所资料", "7 月中下旬");
+harvest("saiwaihong", "内蒙古开鲁", "9 月");
+harvest("longfeng", "吉林东丰", "9 月可采摘");
+harvest("hanfu", "辽宁铁岭", "10 月");
+harvest("envy", "新西兰", "3 月底首批采收", "envyReport");
+harvest("jazz", "新西兰", "", "tg");
+harvest("rockit", "新西兰黑斯廷斯和吉斯伯恩", "", "rockit");
+harvest("pacific-rose", "新西兰 Pinehaven 果园", "4 月上旬", "pinehaven");
+harvest("opal", "美国华盛顿州东南部", "", "opal");
+
+harvest("qinxiu", "陕西渭北高原", "9 月初");
+harvest("huahong", "辽宁兴城", "10 月上旬");
+harvest("huajin", "辽宁兴城", "9 月底");
+harvest("hongro", "韩国水原", "9 月中旬");
+harvest("sansa", "日本岩手县盛冈", "9 月初");
+harvest("senshu", "日本秋田", "9 月下旬");
+harvest("shinsekai", "日本群马", "10 月下旬至 11 月上旬");
+harvest("huaxing", "河南 · 郑州果树研究所资料", "7 月底");
+harvest("miyu", "河南 · 郑州果树研究所资料", "7 月初");
+harvest("hongcuibao", "河南郑州", "7 月中旬");
+harvest("hongzhenzhu", "河南郑州", "7 月底");
+harvest("huamei", "河南 · 郑州果树研究所资料", "");
 
 if (typeof module !== "undefined") module.exports = {apples, references};

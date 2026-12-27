@@ -4,27 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcfaf2">
-  <meta name="description" content="翻开苹果树的水彩图鉴，按品种名、别名或口感，了解红富士、金冠、花牛、澳洲青苹等苹果的外观和风味。">
+  <meta name="description" content="翻开苹果树的水彩图鉴，按中英文名字、产地或口感，了解 60 个苹果条目，也可以对照中国各地果园里的苹果。">
   <title>苹果树 · 苹果品种图鉴</title>
   <link rel="icon" href="./assets/apple.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/mashan.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./orchard.js"></script>
-  <script defer src="./search.js"></script>
-  <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=60">
+  <script defer src="./orchard.js?v=60"></script>
+  <script defer src="./regions.js?v=60"></script>
+  <script defer src="./search.js?v=60"></script>
+  <script defer src="./locales/zh-CN.js?v=60"></script>
+  <script defer src="./locales/en.js?v=60"></script>
+  <script defer src="./app.js?v=60"></script>
 </head>
 <body>
-  <a class="skip" href="#content">跳到正文</a>
+  <a class="skip" href="#content" data-text="skip">跳到正文</a>
   <header>
     <div class="wrap top">
-      <a href="./index.html" class="brand" aria-label="苹果树首页"><img src="./assets/apple.svg" alt="" width="42" height="42">苹果树</a>
-      <nav id="navigation" aria-label="主导航">
-        <a href="./index.html" aria-current="page">品种图鉴</a>
-        <a href="#flavors">风味指南</a>
-        <a href="#about">关于苹果树</a>
+      <a href="./index.html" class="brand" data-aria="home" aria-label="苹果树首页"><img src="./assets/apple.svg" alt="" width="42" height="42"><span data-text="brand">苹果树</span></a>
+      <nav id="navigation" data-aria="nav" aria-label="主导航">
+        <a href="./index.html" aria-current="page" data-text="catalog">品种图鉴</a>
+        <a href="#flavors" data-text="guide">风味指南</a>
+        <a href="#about" data-text="about">关于苹果树</a>
       </nav>
-      <button class="random" data-action="random"><span data-icon="shuffle"></span>随机一颗</button>
-      <button class="menu square" data-action="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><span data-icon="menu"></span></button>
+      <div class="tools">
+        <button class="language" data-action="language"><span data-icon="globe"></span><span lang="en">English</span></button>
+        <button class="random" data-action="random" data-aria="random"><span data-icon="shuffle"></span><span data-text="random">随机一颗</span></button>
+      </div>
+      <button class="menu square" data-action="menu" data-aria="menu" aria-label="导航菜单" aria-controls="navigation" aria-expanded="false"><span data-icon="menu"></span></button>
     </div>
   </header>
   <main id="content">
@@ -34,54 +40,72 @@
         <img src="./assets/orchard.webp" alt="" width="2172" height="724" fetchpriority="high">
       </picture>
       <div class="wrap intro">
-        <div class="kicker" aria-hidden="true"><span data-icon="sprig"></span>The Apple Atlas</div>
-        <h1 id="headline">苹果品种图鉴<svg class="seal" viewBox="0 0 40 42" aria-hidden="true">
+        <div class="kicker" aria-hidden="true"><span data-icon="sprig"></span><span data-text="kicker">The Apple Atlas</span></div>
+        <h1 id="headline"><span data-text="headline">苹果品种图鉴</span><svg class="seal" viewBox="0 0 40 42" aria-hidden="true">
           <path fill="currentColor" d="M3 2 34 1Q39 2 39 7L38 38 35 41 4 40Q1 40 1 36L2 15 1 7Z"/>
           <g stroke="#fff9e9" stroke-linecap="round" fill="none" stroke-width="1.7">
             <path d="M20 17C13 12 7 17 8 23S13 36 19 33C24 35 30 33 32 23Q33 12 20 17ZM20 16Q20 11 17 8M21 13Q23 7 30 8Q28 13 21 13Z"/>
             <path fill="#fff9e9" d="M17 25 15 22M23 25 25 22"/>
           </g>
         </svg></h1>
-        <p>从清脆到绵软，认识每一颗苹果的风味。</p>
+        <p data-text="subtitle">从清脆到绵软，认识每一颗苹果的风味。</p>
         <form id="search" role="search">
           <span data-icon="search"></span>
-          <input id="query" type="search" placeholder="搜品种、别名或口感，如「脆甜」" maxlength="80" autocomplete="off" aria-label="搜索苹果品种、别名或口感" enterkeyhint="search">
-          <button type="button" class="square" id="clear" aria-label="清空搜索" hidden><span data-icon="close"></span></button>
-          <button type="submit">搜索</button>
+          <input id="query" type="search" placeholder="搜品种、产地或口感，如「脆甜」" maxlength="80" autocomplete="off" data-aria="input" aria-label="搜索苹果品种、别名、产地或口感" enterkeyhint="search">
+          <button type="button" class="square" id="clear" data-aria="clear" aria-label="清空搜索" hidden><span data-icon="close"></span></button>
+          <button type="submit" data-text="search">搜索</button>
         </form>
       </div>
     </section>
-    <section class="wrap collection" id="guide" aria-label="品种图鉴">
+    <section class="wrap collection" id="guide" data-aria="catalog" aria-label="品种图鉴">
+      <section class="origins" data-aria="origins" aria-label="中国苹果产区">
+        <div class="placebar">
+          <button class="origin-toggle" data-action="origins" aria-controls="regional" aria-expanded="false"><span data-icon="map"></span><span data-text="origins">中国苹果产区</span><span data-icon="down"></span></button>
+          <div id="popular"></div>
+          <span id="coverage"></span>
+          <button id="all-world" data-action="world" data-text="world" hidden>返回全部苹果</button>
+        </div>
+        <div id="regional" hidden>
+          <div id="pickers">
+            <label><span data-text="province">省区市</span><select id="province" data-aria="province"></select></label>
+            <label><span data-text="locality">代表产地</span><select id="area" data-aria="locality"></select></label>
+            <label id="compare-label"><span data-text="compare">对照产地</span><select id="compare" data-aria="compare"></select></label>
+          </div>
+          <div id="regional-notes"></div>
+          <p class="boundary" data-text="boundary"></p>
+        </div>
+        <div id="found-places" hidden></div>
+      </section>
       <div class="toolbar">
-        <div id="filters" role="group" aria-label="按风味筛选"></div>
+        <div id="filters" role="group" data-aria="filter" aria-label="按风味筛选"></div>
         <div class="controls">
           <span class="count" id="count" role="status"></span>
           <label class="color-select"><span data-icon="sliders"></span><span id="color-name">果皮颜色</span><span data-icon="down"></span>
-            <select id="color" aria-label="按果皮颜色筛选">
-              <option value="">全部颜色</option><option>红色</option><option>黄色</option><option>绿色</option><option>粉色</option>
+            <select id="color" data-aria="filterColor" aria-label="按果皮颜色筛选">
+              <option value="">全部颜色</option><option value="红色">红色</option><option value="黄色">黄色</option><option value="绿色">绿色</option><option value="粉色">粉色</option>
             </select>
           </label>
         </div>
       </div>
-      <div id="active" hidden><span></span><button data-action="reset">清除筛选</button></div>
+      <div id="active" hidden><span></span><button data-action="reset" data-text="reset">清除筛选</button></div>
       <div id="cards" class="grid"></div>
       <div id="empty" hidden>
         <span data-icon="sprig"></span>
-        <h2>没找到匹配的苹果</h2>
-        <p>换个关键词试试，或者放宽筛选条件。</p>
-        <div class="options"><button data-query="富士">富士</button><button data-query="脆甜">脆甜</button><button data-query="花牛">花牛</button></div>
-        <button data-action="reset">查看全部苹果</button>
+        <h2 data-text="empty">没找到匹配的苹果</h2>
+        <p data-text="hint">换个关键词试试，或者放宽筛选条件。</p>
+        <div class="options"></div>
+        <button data-action="reset" data-text="seeAll">查看全部苹果</button>
       </div>
-      <noscript>请开启 JavaScript 来查看苹果图鉴。</noscript>
+      <noscript>请开启 JavaScript 来查看苹果图鉴。 <span lang="en">Enable JavaScript to explore the atlas.</span></noscript>
     </section>
   </main>
   <footer>
-    <div class="wrap"><a href="./index.html"><img src="./assets/apple.svg" alt="" width="22" height="22">苹果树</a>
-      <p>插图仅作示意。苹果的风味会随产地、成熟度和储存时间而变化。</p>
-      <a href="#about">资料来源<span data-icon="arrow"></span></a>
+    <div class="wrap"><a href="./index.html"><img src="./assets/apple.svg" alt="" width="22" height="22"><span data-text="brand">苹果树</span></a>
+      <p data-text="footer">插图仅作示意。苹果的风味会随产地、成熟度和储存时间而变化。</p>
+      <a href="#about"><span data-text="credits">资料来源</span><span data-icon="arrow"></span></a>
     </div>
   </footer>
-  <button class="to-top square" data-action="top" aria-label="回到顶部" hidden><span data-icon="up"></span></button>
+  <button class="to-top square" data-action="top" data-aria="top" aria-label="回到顶部" hidden><span data-icon="up"></span></button>
   <dialog id="modal" aria-labelledby="dialog-title"></dialog>
 </body>
 </html>

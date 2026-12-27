@@ -1,38 +1,49 @@
-# 苹果树
+# 苹果树 · Apple Tree
 
-[打开苹果品种图鉴](https://dujiang0311.github.io/apple-tree/) · [红富士](https://dujiang0311.github.io/apple-tree/#apple/fuji) · [风味指南](https://dujiang0311.github.io/apple-tree/#flavors)
+[中文图鉴](https://dujiang0311.github.io/apple-tree/?lang=zh-CN) · [English atlas](https://dujiang0311.github.io/apple-tree/?lang=en) · [中国苹果产区](https://dujiang0311.github.io/apple-tree/?region=china#guide) · [对照洛川和烟台栖霞](https://dujiang0311.github.io/apple-tree/?region=luochuan&compare=qixia#guide)
 
-一本可以按口感查找苹果的中文水彩图鉴，收录 36 个条目。既有红富士、金冠、瑞雪等熟悉的名字，也介绍天水花牛这样的产区名称。条目涵盖栽培品种、品种系、商品名与地域称呼。
+苹果树是一本中英双语水彩图鉴，收录 **60 个苹果条目**。从眼前的一颗苹果出发，查名字、看口感，或是在两个果园之间找找共同的品种。
 
 ![苹果树水彩果园](./assets/orchard.webp)
 
 ## 逛图鉴
 
-- 试着搜「黄元帅」找到金冠，搜「Granny Smith」找到澳洲青苹。中英文名称和别名优先匹配。
-- 试试「脆甜」「又脆又甜」「脆甜多汁」或「富士 多汁」。也能用风味和果皮颜色一起筛选。
-- 点开插图，阅读品种特点和口感说明。可在结果中翻看前后条目，复制地址栏链接即可分享当前品种。
-- 点「随机一颗」认识一颗陌生的苹果。
+- 搜「鸡心果」或「锦绣海棠」都能找到塞外红。试试「洛川 脆甜」「山东 烟台」「Fuji 多汁」或「juicy」，还能叠加果皮颜色和风味筛选。
+- 点「中国苹果产区」，先选省区市，再选代表产地。选择「对照产地」后，两地各自列出当地特点、苹果和资料来源。下方卡片合并显示，两地共有的品种只计一次。
+- 打开[红富士](https://dujiang0311.github.io/apple-tree/#apple/fuji)，查看口感、采收参考和中国种植记录。地址栏可分享当前品种与所选地区。旧的品种、[风味指南](https://dujiang0311.github.io/apple-tree/#flavors)和关于页面链接仍可使用。
+- 在首页或详情内切换语言，搜索词、筛选和当前品种都会保留。指定链接语言优先于本机选择，首次访问默认中文。浏览器只保存语言偏好。
+
+## 收录范围
+
+中国地区索引目前包含 **19 个省区市、61 个代表产地**，关联到图鉴的 **37 个条目**。部分记录来自育种试验、历史地方志和示范园，覆盖范围以链接资料为准。各地还有许多未收录的果园与品种。
+
+产区名称、商品名和栽培品种各有含义。阿克苏是产区，部分富士能长出俗称“冰糖心”的半透明果肉。花牛是天水多个元帅系苹果的地域名称。常见别名合并检索，部分富士系选种归入同一条目。56 个条目提供了有依据的采收时间，地点或资料来源与时间一同展示。实际成熟时间会因地点、年份和天气变化。
+
+## Explore in English
+
+Browse [60 illustrated entries](https://dujiang0311.github.io/apple-tree/?lang=en) or [compare two growing areas](https://dujiang0311.github.io/apple-tree/?lang=en&region=luochuan&compare=qixia#guide). Search in either language, mix names and tasting terms, or explore 61 selected growing areas across 19 Chinese provincial-level regions. The records include orchard trials and regional designations. Harvest dates apply to the listed location or source. Individual sources may be in other languages.
 
 ## 本地运行
 
-用浏览器打开 `index.html` 即可。也可以在项目根目录运行以下命令，访问 [本地预览](http://127.0.0.1:4173/)。
+在项目根目录启动一个本地静态服务器，然后打开[本地预览](http://127.0.0.1:4173/)。
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-页面使用 HTML、CSS 与原生 JavaScript。字体和图片随站点提供，搜索在浏览器内完成，无需账号、数据库、构建步骤或外部 API。GitHub Pages 的发布源为 `main` 分支的根目录，资源使用相对路径，详情使用 URL 片段。
+页面使用 HTML、CSS 与原生 JavaScript。字体和图片随站点提供，搜索在浏览器内完成，无需账号、数据库、构建步骤或外部 API。GitHub Pages 从 `main` 分支根目录发布，资源使用相对路径。
 
 ## 维护与测试
 
-- `orchard.js` 存放条目、关键词和来源。每个条目有唯一的链接标识与插图编号。
-- `search.js` 负责名称归一化、别名、口感同义词与筛选排序。
-- `app.js` 负责展示和导航。桌面端支持方向键翻页、Esc 关闭。
-- 使用 Node.js 运行 `node --test tests/*.test.cjs` 可检查所有名称和别名，以及多词检索、筛选和空结果。不需要安装依赖。
+- `orchard.js` 存放条目、稳定的分享标识、插图编号、采收记录和参考资料。
+- `regions.js` 用同一批标识关联产地与品种，并提供中英文地区说明。新增产地时，附上能佐证各项种植记录的来源。
+- `locales/` 存放语言文案。扩展语言时，按现有结构增加语言文件，补充产地译名与说明，在 `index.html` 加载文件并在 `app.js` 的 `languages` 中注册。
+- `search.js` 负责共享检索和多条件筛选，`app.js` 控制页面展示、语言切换和链接。桌面支持方向键翻页、Esc 关闭。
+- 使用 Node.js 运行 `node --test tests/*.test.cjs` 检查语言完整性、插图、名称和来源关联、地区检索、筛选和对照去重，无需安装依赖。
 
 ## 资料和许可
 
 - 本项目代码以 [MIT 许可](./LICENSE) 开源。
 - [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 是手写标题字体。项目仅打包所需字形的 WOFF2 子集，沿用 [SIL Open Font License 1.1](./assets/fonts/OFL.txt)。版权归 The Ma Shan Zheng Project Authors。
-- `assets/orchard.webp` 和 `assets/orchard-mobile.webp` 是桌面与手机横幅。`assets/apples.webp`、`assets/garden.webp`、`assets/world.webp` 是三张品种插图集。五幅水彩图均为本项目使用内置 ImageGen 生成，配图仅示意外观。图标为项目内绘制的 SVG。
-- 条目用日常语言概括风味。实际口感会随产地、成熟度和储存条件变化。每条详情附参考链接，主要参考了[青森县苹果对策协议会](https://www.aomori-ringo.or.jp/variety/)、[华盛顿苹果协会](https://waapple.org/zh-CN/varieties/all/)、[纽约苹果协会](https://www.applesfromny.com/varieties/)、[西北农林科技大学](https://news.nwsuaf.edu.cn/mtwx/a70ebd7f13ab4a83a021aaafbbcb2768.htm)及各地农业部门的公开资料。链接指向的原文、第三方商标及字体不适用项目的 MIT 许可。
+- `assets/orchard.webp` 和 `assets/orchard-mobile.webp` 是桌面与手机横幅。`assets/apples.webp`、`assets/garden.webp`、`assets/world.webp`、`assets/harvest.webp` 和 `assets/parks.webp` 是五张品种插图集。七幅水彩图均为本项目使用内置 ImageGen 生成，配图仅示意外观。图标为项目内绘制的 SVG。
+- 条目用日常语言概括风味。实际口感会随产地、成熟度和储存条件变化。每条详情附参考链接，主要参考了[青森县苹果对策协议会](https://www.aomori-ringo.or.jp/variety/)、[华盛顿苹果协会](https://waapple.org/zh-CN/varieties/all/)、[纽约苹果协会](https://www.applesfromny.com/varieties/)、[西北农林科技大学](https://news.nwsuaf.edu.cn/mtwx/a70ebd7f13ab4a83a021aaafbbcb2768.htm)、[郑州果树研究所](https://zfri.caas.cn/zzjg/szkt/gszzglyjzx/pgzzgl/xpzxjz/)、[国家知识产权局地理标志产品保护要求](https://www.cnipa.gov.cn/attach/0/20250826010509.pdf)及各地农业部门的公开资料。链接指向的原文、第三方商标及字体不适用项目的 MIT 许可。
