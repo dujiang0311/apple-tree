@@ -18,9 +18,10 @@
 ## 地图与价格
 
 - [点击中国地图](https://dujiang0311.github.io/apple-tree/?region=china#guide)可选 34 个省级地区，空白地区说明当前尚未收录。小区域可以用列表，地图获焦后方向键切换，回车选中。点击识别结合图面色彩和就近位置，边界处请核对已选地区。
-- 地图原图来自[天地图·北京标准地图服务](https://beijing.tianditu.gov.cn/bzdt/)，[原文件](https://beijing.tianditu.gov.cn/bzdt/img/homeimg/china.jpg)保留审图号 GS(2016)2923 号及自然资源部监制标注。地图不适用项目 MIT 许可。选区提示由网页单独显示。再使用请遵守原站标准地图使用说明。
-- [陕西产地报价](https://dujiang0311.github.io/apple-tree/?region=shaanxi#guide)及详情页标明地点、时间、规格、渠道和来源。价格文件 `prices.js` 收录 2026 年 8 至 12 月的 17 组历史样本，涉及 6 个条目。以人民币元/斤（500 克）显示，公斤价除以 2。超市零售区间取同日同规格各店实报最低与最高值，未注明产地的销售记录不参与产地筛选。价格仅覆盖中国市场。不同地区、日期、等级与渠道分别列出，缺失时不估价。
-- Map of China © original provider, GS(2016)2923, supervised by the Ministry of Natural Resources. The map is excluded from the code license. Price samples are historical, in CNY per 500 g. Retail locations and production areas are kept separate.
+- 地图来自[外交部中国地图](https://www.fmprc.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml)。站内使用其[横版原图](https://www.fmprc.gov.cn/ziliao_674904/zgdt/202607/P020260722590998526390.JPG)，10336 × 7257 像素，保留审图号 GS(2021)5448 号、自然资源部监制标注、图例及南海诸岛附图。只有打开中国产区时才会加载原图。可在“大图”里放大查看并拖动，点“全图”复位。网页单独显示选区提示，地图文件未改动，地图不适用代码的 MIT 许可。再使用请遵守[标准地图使用说明](https://m.cgs.gov.cn/ddyw/202308/t20230829_741862.html)。
+- [陕西产地报价](https://dujiang0311.github.io/apple-tree/?region=shaanxi#guide)及详情页标明地点、时间、规格、渠道和来源。价格文件 `prices.js` 收录 2026 年 8 至 12 月的 17 组历史样本，涉及 6 个条目。以人民币元/斤（500 克）显示，公斤价除以 2。超市零售区间取同日同规格各店实报最低与最高值，未注明产地的销售记录不参与产地筛选。价格仅覆盖中国市场。不同地区、日期、等级与渠道分别列出。未匹配到报价时隐藏价格栏。
+- 15 组产地记录对应 10 处产地。陕西有[洛川](https://dujiang0311.github.io/apple-tree/?region=luochuan#guide)、礼泉和[宝鸡](https://dujiang0311.github.io/apple-tree/?region=baoji#guide)，山东有栖霞和沂源，甘肃有静宁、泾川和[天水花牛产区](https://dujiang0311.github.io/apple-tree/?region=tianshui#guide)，另有山西临猗和辽宁瓦房店。剩余 2 组超市样本的产地未注明，单列在未限定产地的[红富士详情](https://dujiang0311.github.io/apple-tree/#apple/fuji)中。
+- Map of China from the Ministry of Foreign Affairs, GS(2021)5448, supervised by the Ministry of Natural Resources. The map is excluded from the code license. Price samples are historical, in CNY per 500 g. There are 15 origin records across ten growing areas. The two separate retail samples appear in the unfiltered Fuji entry.
 
 ## 收录范围
 

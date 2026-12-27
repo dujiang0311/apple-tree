@@ -229,7 +229,7 @@ dialog a:hover,.pager a:hover { color: var(--red) }
   .tools { margin-left: auto; gap: 14px }
   .random { font-size: 13px; padding: 8px 12px; gap: 6px }
   .language { font-size: 14px; gap: 5px }
-  .menu { display: flex; margin: 0 -9px 0 7px; color: var(--ink); font-size: 19px }
+  .menu { display: flex; margin: 0 0 0 7px; color: var(--ink); font-size: 19px }
   .menu[aria-expanded=true] { background: #f0eedf }
   nav { display: none; position: absolute; top: calc(100% - 3px); right: 12px; width: 168px; background: #fffdf7; height: auto;
     border-radius: 17px; box-shadow: 0 8px 24px #54452123; border: 1px solid #e7decb; z-index: 5; padding: 10px; font-size: 15px }
@@ -466,51 +466,70 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
   :root { scroll-behavior: auto }
   *,*::before,*::after { animation: none !important; transition: none !important }
 }
-/* The map stays a single unedited image. The ring is a movable UI focus cue. */
-#china-map { margin-top: 16px; background: #fffef9; border: 1px solid var(--edge); border-radius: 18px; padding: 12px; display: grid; grid-template-columns: minmax(0, 800px) minmax(280px, 1fr); align-items: start; gap: 20px }
-#china-map figure { min-width: 0; margin: 0 }
-#map-surface { position: relative; background: white; cursor: pointer; touch-action: manipulation; border-radius: 9px }
-#map-image { display: block; width: 100%; max-width: 800px; height: auto; user-select: none }
-#map-ring { position: absolute; transform: translate(-50%,-50%); border: 3px solid var(--red); width: 29px; height: 29px; border-radius: 50%; box-shadow: 0 0 0 2px #fffdf4, 0 4px 8px #55291644; pointer-events: none }
-#china-map figcaption { display: flex; flex-wrap: wrap; gap: 5px 12px; justify-content: space-between; padding: 9px 4px 1px; font-size: 12px; line-height: 1.5; color: #615e4e }
-#china-map figcaption a:hover { text-decoration: underline }
-.map-info { padding: 16px 16px 12px 0; min-width: 0; color: var(--olive) }
-.map-heading { display: flex; gap: 6px; align-items: center; line-height: 1.4; font-weight: 600; font-size: 17px }
+/* The camera controls change the viewport, not the original map file. */
+#china-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(304px, 34%); gap: 16px; align-items: start; margin-top: 15px; background: #fffef9; border: 1px solid var(--edge); border-radius: 18px; padding: 14px }
+#map-figure { margin: 0; min-width: 0; width: 100% }
+#map-frame { width: 100%; aspect-ratio: 10336 / 7257; overflow: auto; background: #fff; border-radius: 8px; scroll-behavior: auto; overscroll-behavior-x: contain; position: relative; isolation: isolate }
+#map-surface { width: 100%; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none }
+#map-surface.zoomed { cursor: grab }
+#map-surface.zoomed:active { cursor: grabbing }
+#map-image { display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 10336 / 7257; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none }
+#map-ring { position: absolute; transform: translate(-50%,-50%); border: 3px solid var(--red); width: clamp(20px,2.1vw,32px); height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px #fffdf4, 0 4px 8px #55291644; pointer-events: none }
+.zoomed #map-ring { width: clamp(32px,5vw,54px); border-width: 2px }
+.map-tools,.zoom-tools,.map-heading,.zoom-tools button { display: flex; align-items: center }
+.map-tools { justify-content: space-between; margin-bottom: 8px; gap: 6px 10px; flex-wrap: wrap; color: #465f34 }
+.map-heading { gap: 6px; line-height: 1.4; font-weight: 600; font-size: 16px }
 #map-focus:not(:empty) + span { display: none }
-#map-help,#map-result small { display: block; font-size: 13px; line-height: 1.7; color: #6d6958; margin-top: 6px }
-#map-result { margin: 15px 0; padding: 18px; border-radius: 15px; background: #f6f4e8 }
+.zoom-tools { margin-left: auto; gap: 5px }
+.zoom-tools button { justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 11px; font-weight: 550; font-size: 14px; border-radius: 12px; background: #eef1e1 }
+#map-minus,#map-plus { font: 24px/1 system-ui; padding: 0 }
+#map-scale { min-width: 34px; text-align: center; font: 600 15px/1 system-ui; font-variant-numeric: tabular-nums }
+#map-expand,#map-done { background: #425e39; color: #fffef9 }
+.zoom-tools button:disabled { opacity: .52; cursor: default }
+.zoom-tools button:enabled:hover, #map-done:hover { background: #e0e7d2; color: #344b29 }
+#map-status,#map-help,#map-result small { display: block; font-size: 13px; line-height: 1.6; color: #65634f; margin-top: 9px }
+#map-status { color: var(--red) }
+#map-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 12px; line-height: 1.5; color: #615e4e }
+#map-figure figcaption a { padding: 8px 0; text-decoration: underline; text-underline-offset: 3px }
+#map-figure figcaption a:hover { color: var(--red) }
+#map-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 14px 18px; overflow: auto }
+#map-dialog #map-figure { display: flex; align-items: center; flex-direction: column }
+#map-dialog .map-tools, #map-dialog figcaption { width: 100% }
+#map-dialog #map-frame { width: min(100%,calc((100dvh - 212px) * 1.424)) }
+#map-dialog #map-frame:has(.zoomed) { width: 100%; height: clamp(190px,calc(100dvh - 210px),1000px); aspect-ratio: auto }
+#map-done { min-height: 44px; padding: 0 25px; border-radius: 28px; font-size: 16px }
+.map-info { padding: 0; min-width: 0; color: var(--olive) }
+#map-result { margin: 0 0 6px; padding: 17px; border-radius: 15px; background: #f6f4e8 }
 #map-result h3 { overflow-wrap: anywhere; margin-bottom: 8px; font-size: 28px; color: var(--ink) }
 #map-result p { font-size: 15px }
 #map-result .local-apples { margin-top: 14px }
-#map-result .local-apples a { background: #fffdf7; padding: 6px 12px }
+#map-result .local-apples a { background: #fffdf7; padding: 7px 12px }
 #map-result button { margin-top: 11px; display: flex; align-items: center; font-size: 15px; gap: 7px; min-height: 38px; font-weight: 600; color: var(--red) }
-#province-index summary { font-size: 14px; min-height: 40px; cursor: pointer; line-height: 1.6; padding: 8px 0 }
+#province-index summary { font-size: 14px; min-height: 44px; cursor: pointer; line-height: 1.6; padding: 8px 0 }
 #province-links { gap: 6px; margin-top: 4px }
-#province-links button { min-height: 40px; padding: 7px 13px }
+#province-links button { min-height: 44px; padding: 7px 13px }
 #province-links .unlisted { background: #f4f2ec; color: #726c5e }
 #province-links [aria-pressed="true"] { background: var(--olive); color: white }
-#price-guide { color: #77543f }
+#price-guide { color: #77543f; margin: 0 0 16px; max-width: 76em }
+.grid:has(.compact) { align-items: start }
 .price { display: flex; flex-direction: column; line-height: 1.6; gap: 2px; font-size: 14px; overflow-wrap: anywhere }
 .price strong { color: #9f4229; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums }
 .price.compact { margin-top: 13px; border-top: 1px dashed #e2dbc6; padding: 10px 4px 0; font-size: 12px; text-align: center; color: #655f4b; width: 93% }
-.price.compact.missing,.body-text .price-empty { font-size: 13px; color: #787463 }
 .body-text .prices > p { font-size: 13px; line-height: 1.65; color: #686551 }
 .prices h4 { margin: 16px 0 6px; color: #495d39; font-weight: 600; font-size: 15px }
 .prices .price { padding: 12px 15px; background: #f5f3e7; border-radius: 12px; margin-top: 7px }
 .prices .sources { padding: 0; margin: 2px 0 0; border: 0; font-size: 13px }
-@media(max-width:900px) {
+@media(max-width:959px) {
   #china-map { grid-template-columns: minmax(0,1fr); gap: 0; padding: 9px }
-  #china-map figure { width: 100%; max-width: 800px; margin: auto }
   .map-info { padding: 9px 4px 0 }
   #map-help { margin-top: 3px }
-  #map-ring { width: 18px; height: 18px; border-width: 2px }
+  #map-ring { border-width: 2px }
   #map-result { padding: 12px; margin: 10px 0 3px }
   #map-result h3 { display: inline; font-size: 22px; margin-right: 10px }
   #map-result p { display: inline; font-size: 14px }
   #map-result .local-apples { margin-top: 8px }
   #map-result button { margin-top: 4px }
   .price.compact strong { font-size: 14px }
-  .price.compact.missing { font-size: 12px }
 }
 .map-quote { display: grid; gap: 3px; margin-top: 12px; font-size: 13px; color: #66593f; line-height: 1.55 }
 .map-quote b { font-size: 15px; color: #964027 }
@@ -521,7 +540,8 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
 .pacific { background-image: url("./assets/pacific.webp") }
 .country-picker { display: inline-flex; flex: 0 1 auto; min-width: 0; position: relative; align-items: center; color: #405835 }
 .country-picker > span { position: absolute; left: 12px; display: flex; font-size: 16px; pointer-events: none }
-.country-picker select { background: #f1f1e3; border: 1px solid #dcdcc7; border-radius: 30px; min-height: 41px; width: 154px; min-width: 0; padding: 6px 10px 6px 36px; color: inherit; font-weight: 600; font-size: 16px; cursor: pointer }
+.country-picker::after { content: ""; position: absolute; right: 14px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); pointer-events: none }
+.country-picker select { -webkit-appearance: none; appearance: none; background: #f1f1e3; border: 1px solid #dcdcc7; border-radius: 30px; min-height: 41px; width: 154px; min-width: 0; padding: 6px 30px 6px 36px; color: inherit; font-weight: 600; font-size: 16px; cursor: pointer }
 :lang(en) .country-picker select { width: 204px }
 #foreign-summary { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 12px 0 18px; color: #6a6e54; font-size: 14px }
 #foreign-summary h3 { color: var(--ink); font-size: clamp(23px,2.5vw,30px) }
@@ -562,4 +582,84 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
   #all-world { flex-basis: 100%; text-align: right }
   .country-picker select, :lang(en) .country-picker select { padding-left: 6px; max-width: calc(100vw - 158px) }
   .country-picker > span { display: none }
+}
+/* Tablet screens and split view */
+@media (min-width:701px) and (max-width:1366px) {
+  .wrap { width: min(93%,1216px) }
+  .collection { padding-top: 18px }
+  .placebar { gap: 14px; padding-bottom: 12px }
+  #popular { gap: 6px 15px }
+  #pickers { gap: 12px }
+  #pickers label { flex-direction: column; align-items: stretch; gap: 6px }
+  #pickers select { width: 100%; flex: none; height: 46px }
+  .language, .random, #all-world, .color-select, .country-picker select, .origin-toggle, #popular button { min-height: 44px }
+  .random { min-width: 44px }
+  #filters button, :lang(en) #filters button { height: 44px; padding-inline: 14px }
+  .toolbar { gap: 12px; margin-bottom: 16px }
+  .card { padding: 24px 10px 21px }
+  .card .fruit { max-width: 161px; width: 69%; margin-bottom: 8px }
+  .price.compact { font-size: 13px; padding-inline: 0 }
+  .grid { gap: 17px }
+  .place-links > *,#found-places button,.local-apples a,#map-result .local-apples a { padding: 10px 13px; min-height: 42px; display: inline-flex; align-items: center }
+  #map-result button, #active button { min-height: 44px }
+  #price-guide { line-height: 1.65; font-size: 14px }
+  .region-note { padding: 16px }
+  .where { margin-top: 10px }
+}
+@media (min-width:701px) and (max-width:1050px) {
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .toolbar, :lang(en) .toolbar { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px }
+  #filters, :lang(en) #filters { display: grid; grid-template-columns: 1.25fr repeat(5,minmax(0,1fr)); gap: 8px }
+  #filters button, :lang(en) #filters button { font-size: 15px; padding-inline: 6px }
+  :lang(en) #filters { grid-template-columns: 1fr 1.4fr 1.12fr .7fr 1.1fr .8fr }
+  .controls { justify-content: space-between }
+  .color-select::before { display: none }
+  #popular { display:none }
+  .card h2 { font-size: 24px }
+  .card .fruit { width: 70% }
+  :lang(en) .card h2 { font-size: 21px }
+  #map-result h3 { font-size: 24px }
+}
+@media (min-width:701px) and (max-width:959px) {
+  #china-map { padding: 12px }
+  .map-info { padding-top: 0 }
+  #map-result { margin-top: 5px; padding: 16px 18px }
+  #map-result h3 { font-size: 23px }
+  #map-result p { font-size: 15px }
+  #map-result .local-apples { gap: 8px; margin-top: 12px }
+  #map-result .map-quote { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px }
+  #map-result button { margin-top: 7px }
+}
+@media (min-width:960px) and (max-width:1140px) {
+  #china-map { gap: 12px; padding: 12px; grid-template-columns: minmax(0,1fr) 34% }
+  #map-result { padding: 13px 14px }
+  #map-result .local-apples { gap: 7px; margin-top: 10px }
+  #map-result .local-apples a { padding: 8px 10px; min-height: 39px }
+  #map-result button { margin-top: 5px }
+}
+@media (max-width:700px) {
+  #pickers select, #filters button, .country-picker select, .origin-toggle, #active button, #all-world, #popular button, #map-result button, .color-select, .language, .random { min-height: 44px }
+  .random { min-width: 44px }
+  #map-result .local-apples a,.region-note .local-apples a,.place-links > *, #found-places button { min-height: 40px; display: inline-flex; align-items: center; padding: 8px 12px }
+  #map-help { font-size: 12px }
+  #map-dialog { width: calc(100% - 12px); padding: 10px; border-radius: 16px }
+  #map-dialog #map-frame:has(.zoomed) { height: clamp(160px,calc(100dvh - 275px),820px) }
+  #map-figure figcaption { justify-content: flex-start }
+  #map-figure figcaption a { padding: 5px 0 }
+  .map-heading { font-size: 15px }
+  .zoom-tools { gap: 4px }
+  .zoom-tools button { padding-inline: 9px }
+  #map-result h3 { line-height: 1.5 }
+  #map-result .local-apples { gap: 6px }
+}
+@media (max-width:494px) {
+  .map-tools { gap: 7px }
+  .zoom-tools { width: 100%; margin-left: 0; justify-content: space-between }
+  #map-expand { margin-left: auto }
+  #map-reset { min-width: 54px }
+  #map-dialog #map-frame:has(.zoomed) { height: clamp(150px,calc(100dvh - 310px),700px) }
+}
+@media (max-width:387px) {
+  #map-expand span[data-text] { display: none }
+  .zoom-tools button { padding: 6px }
 }

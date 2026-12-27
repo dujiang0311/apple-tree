@@ -8,15 +8,15 @@
   <title>苹果树 · 苹果品种图鉴</title>
   <link rel="icon" href="./assets/apple.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/mashan.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=96">
-  <script defer src="./orchard.js?v=96"></script>
-  <script defer src="./regions.js?v=96"></script>
-  <script defer src="./china-map.js?v=96"></script>
-  <script defer src="./prices.js?v=96"></script>
-  <script defer src="./search.js?v=96"></script>
-  <script defer src="./locales/zh-CN.js?v=96"></script>
-  <script defer src="./locales/en.js?v=96"></script>
-  <script defer src="./app.js?v=96"></script>
+  <link rel="stylesheet" href="./style.css?v=99">
+  <script defer src="./orchard.js?v=99"></script>
+  <script defer src="./regions.js?v=99"></script>
+  <script defer src="./china-map.js?v=99"></script>
+  <script defer src="./prices.js?v=99"></script>
+  <script defer src="./search.js?v=99"></script>
+  <script defer src="./locales/zh-CN.js?v=99"></script>
+  <script defer src="./locales/en.js?v=99"></script>
+  <script defer src="./app.js?v=99"></script>
 </head>
 <body>
   <a class="skip" href="#content" data-text="skip">跳到正文</a>
@@ -76,18 +76,31 @@
             <label id="compare-label"><span data-text="compare">对照产地</span><select id="compare" data-aria="compare"></select></label>
           </div>
           <div id="china-map">
-            <figure>
-              <div id="map-surface" tabindex="0" role="group" data-aria="mapKeys" aria-describedby="map-help">
-                <img src="./assets/china.jpg" id="map-image" width="800" height="604" data-aria="mapAlt" alt="中国地图" draggable="false">
-                <span id="map-ring" aria-hidden="true" hidden></span>
+            <figure id="map-figure">
+              <div class="map-tools">
+                <span class="map-heading"><span data-icon="map"></span><strong id="map-focus" aria-live="polite"></strong><span data-text="mapHint"></span></span>
+                <div class="zoom-tools">
+                  <button id="map-minus" data-aria="zoomOut" disabled>−</button>
+                  <output id="map-scale">1×</output>
+                  <button id="map-plus" data-aria="zoomIn">+</button>
+                  <button id="map-reset" data-text="fitMap" disabled></button>
+                  <button id="map-expand" aria-expanded="false" data-aria="expandMap"><span data-icon="expand"></span><span data-text="expandMap"></span></button>
+                </div>
               </div>
-              <figcaption><a href="https://beijing.tianditu.gov.cn/bzdt/" target="_blank" rel="noopener noreferrer" data-text="mapCredit"></a>
-                <a href="./assets/china.jpg" target="_blank" rel="noopener" data-text="original"></a>
+              <div id="map-frame" tabindex="0" role="group" data-aria="mapAlt" aria-describedby="map-help">
+                <div id="map-surface">
+                  <img data-src="./assets/china-hd.jpg" id="map-image" width="10336" height="7257" data-aria="mapAlt" alt="中国地图" draggable="false">
+                  <span id="map-ring" aria-hidden="true" hidden></span>
+                </div>
+              </div>
+              <p id="map-status" role="status" data-text="mapLoading"></p>
+              <p id="map-help"><span data-text="mapKeys"></span></p>
+              <figcaption><a href="https://www.fmprc.gov.cn/ziliao_674904/zgdt/202607/t20260722_11989560.shtml" target="_blank" rel="noopener noreferrer" data-text="mapCredit"></a>
+                <a href="./assets/china-hd.jpg" target="_blank" rel="noopener" data-text="original"></a>
               </figcaption>
+              <button id="map-done" data-text="mapDone" hidden></button>
             </figure>
             <section class="map-info">
-              <div class="map-heading"><span data-icon="map"></span><strong id="map-focus" aria-live="polite"></strong><span data-text="mapHint"></span></div>
-              <p id="map-help" data-text="mapKeys"></p>
               <div id="map-result" aria-live="polite"></div>
               <details id="province-index">
                 <summary data-text="provinceList"></summary>
@@ -96,7 +109,6 @@
             </section>
           </div>
           <div id="regional-notes"></div>
-          <p id="price-guide" class="boundary" data-text="priceGuide"></p>
           <p class="boundary" data-text="boundary"></p>
         </div>
         <div id="found-places" hidden></div>
@@ -113,6 +125,7 @@
         </div>
       </div>
       <div id="active" hidden><span></span><button data-action="reset" data-text="reset">清除筛选</button></div>
+      <p id="price-guide" class="boundary" data-text="priceGuide" hidden></p>
       <div id="cards" tabindex="-1" class="grid"></div>
       <div id="empty" hidden>
         <span data-icon="sprig"></span>

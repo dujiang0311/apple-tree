@@ -129,9 +129,12 @@ function buildSearch(apples, locales = [], groups = []) {
     if (words.some(word => word.includes(term))) return 1;
     return 0;
   }
+  function intersectAreas(places, selection) {
+    return selection && places ? places.filter(place => selection.includes(place)) : selection || places;
+  }
   function findApples(query = "", flavor = "", color = "", selection = null) {
     const {terms, places} = parse(query);
-    const areas = selection && places ? places.filter(place => selection.includes(place)) : selection || places;
+    const areas = intersectAreas(places, selection);
     const allowed = areas && new Set(areas.flatMap(area => area.varieties));
     const phrase = normalize(query);
     const results = [];
@@ -147,6 +150,7 @@ function buildSearch(apples, locales = [], groups = []) {
     return results.sort((a,b) => b.rank - a.rank).map(result => result.apple);
   }
   findApples.locations = query => parse(query).places;
+  findApples.scope = (query, selection) => intersectAreas(parse(query).places, selection);
   return findApples;
 }
 

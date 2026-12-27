@@ -2,6 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const paths = {
+  expand: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
   search: '<circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.2 16.2 5 5"/>',
   map: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
   globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
@@ -37,6 +38,7 @@ const colorSelect = $("#color");
 const modal = $("#modal");
 let selected = "";
 let visibleApples = apples;
+let resultAreas = null;
 let previousFocus = null;
 let openedHere = false;
 let lastRandom = "";
@@ -92,7 +94,7 @@ function pickProvince(id) {
   if (findApples.locations(field.value)) field.value = "";
   changeRegions(id || "china");
 }
-const markMap = setupMap(pickProvince, id => placeName(byProvince.get(id)));
+const markMap = setupMap(pickProvince, id => placeName(byProvince.get(id)), key => lang[key]);
 function showMap(current) {
   markMap(provinceId);
   const buttons = $("#province-links");
@@ -111,17 +113,11 @@ function showMap(current) {
   const ids = new Set(areas.flatMap(a => a.varieties));
   const heading = '<h3>' + (current ? placeName(current) : lang.mapAll) +
     (primary ? ' · ' + placeName(primary) : '') + '</h3>';
-  const sample = current && prices.find(p => areas.some(a => a.id === p.area));
-  const example = sample ? '<div class="map-quote"><b>' +
-    lang.entry(apples.find(a => a.id === sample.apple)).name + ' · ' + priceRange(sample) + lang.priceUnits +
-    '</b><span>' + lang.channels[sample.channel] + ' · ' + sample.date + '</span><span>' +
-    sample.labels[lang.code] + '</span>' + reference(sample.source) + '</div>' : "";
   $("#map-result").innerHTML = heading + (ids.size
     ? '<p>' + lang.mapSummary(areas.length, ids.size) + '</p>' +
       (current ? '<div class="local-apples">' + apples.filter(a => ids.has(a.id)).map(a =>
         '<a href="#apple/' + a.id + '">' + lang.entry(a).name + '</a>').join("") + '</div>' : '') +
-      (current ? example || '<small>' + lang.noLocalPrice + '</small>' : "") +
-      '<button data-action="results">' + lang.jump + icon("arrow") + '</button>'
+      '<button data-action="results">' + lang.results + icon("arrow") + '</button>'
     : '<p>' + lang.noArea + '</p><small>' + lang.noAreaHelp + '</small>');
 }
 function showRegions() {
@@ -141,7 +137,6 @@ function showRegions() {
   if (!country) return;
   $("#china-map").hidden = !domestic;
   $("#province-label").hidden = !domestic;
-  $("#price-guide").hidden = !selectedAreas().some(a => a.province);
   $("#foreign-summary").hidden = domestic;
   if (domestic) {
     showMap(current);
@@ -194,8 +189,8 @@ $("#area").onchange = event => changeRegions(event.target.value || provinceId ||
 $("#compare").onchange = event => changeRegions(areaId, event.target.value);
 
 function locationLabel(apple) {
-  if (!countryId) return "";
-  const places = selectedAreas().filter(area => area.varieties.includes(apple.id));
+  if (!resultAreas) return "";
+  const places = resultAreas.filter(area => area.varieties.includes(apple.id));
   const labels = places.slice(0, 2).map(placeName);
   if (places.length > 2) labels.push(lang.more(places.length - 2));
   return '<span class="where">' + icon("map") + labels.join(" · ") + '</span>';
@@ -283,31 +278,47 @@ function names(copy, dialog = false) {
   return (dialog ? '<h2 id="dialog-title">' : '<h2>') + copy.name + '</h2><i lang="' +
     copy.subtitleLang + '">' + copy.subtitle + '</i>';
 }
-function hasChineseRecord(apple) {
-  return selectedAreas()?.some(a => a.province && a.varieties.includes(apple.id));
+// Retail observations lack a growing origin. Only show them in the
+// unscoped atlas. Search and the area selectors must use the very same scope.
+function updatePriceGuide() {
+  const any = resultAreas && visibleApples.some(a => priceSamples(a.id, resultAreas).length);
+  $("#price-guide").hidden = !any;
+  const panel = $("#map-result");
+  panel.querySelector(".map-quote")?.remove();
+  const button = panel.querySelector("button");
+  if (!button) return;
+  button.innerHTML = (any ? lang.jump : lang.results) + icon("arrow");
+  if (!any || !provinceId) return;
+  const sample = prices.find(p => resultAreas.some(a => a.id === p.area &&
+    (areaId ? a.id === areaId : a.province === provinceId)) && visibleApples.some(a => a.id === p.apple));
+  if (!sample) return;
+  button.insertAdjacentHTML("beforebegin", '<div class="map-quote"><b>' +
+    lang.entry(apples.find(a => a.id === sample.apple)).name + ' · ' + priceRange(sample) + lang.priceUnits +
+    '</b><span>' + lang.channels[sample.channel] + ' · ' + sample.date + '</span><span>' +
+    sample.labels[lang.code] + '</span>' + reference(sample.source) + '</div>');
 }
 function priceCard(apple) {
-  if (!hasChineseRecord(apple)) return "";
-  const local = priceSamples(apple.id, selectedAreas());
+  if (!resultAreas) return "";
+  const local = priceSamples(apple.id, resultAreas);
   const p = local[0];
-  if (!p) return '<span class="price compact missing">' + lang.noLocalPrice + '</span>';
+  if (!p) return "";
   return '<span class="price compact"><strong>' + priceRange(p) + lang.priceUnits + '</strong><span>' +
     lang.channels[p.channel] + ' · ' + p.date + '</span><span>' + p.labels[lang.code] + '</span>' +
     (local.length > 1 ? '<span>' + lang.priceMore(local.length - 1) + '</span>' : "") + '</span>';
 }
 function priceDetails(apple) {
-  const all = priceSamples(apple.id);
-  const local = priceSamples(apple.id, selectedAreas()).filter(p => p.area);
-  const stores = all.filter(p => p.channel === "retail");
+  const matches = priceSamples(apple.id, resultAreas);
+  if (!matches.length) return "";
+  const local = matches.filter(p => p.area);
+  const stores = matches.filter(p => p.channel === "retail");
   function rows(samples) {
     return samples.map(p => '<div class="price"><strong>' + priceRange(p) + lang.priceUnits +
       '</strong><span>' + lang.channels[p.channel] + ' · ' + p.date + '</span><span>' + p.labels[lang.code] +
       '</span><span class="sources">' + reference(p.source) + '</span></div>').join("");
   }
-  if (!all.length || (countryId && !hasChineseRecord(apple))) return '<p class="price-empty">' + lang.priceTitle + ' · ' + lang.noPrice + '</p>';
   return '<section class="prices"><h3>' + lang.priceTitle + '</h3><p>' + lang.priceGuide + '</p>' +
     (stores.length ? '<h4>' + lang.retailInfo + '</h4>' + rows(stores) : '') +
-    '<h4>' + lang.originPrice + '</h4>' + (local.length ? rows(local) : '<p>' + lang.noLocalPrice + '</p>') + '</section>';
+    (local.length ? '<h4>' + lang.originPrice + '</h4>' + rows(local) : '') + '</section>';
 }
 function card(apple) {
   const copy = lang.entry(apple);
@@ -319,7 +330,9 @@ function render() {
   const query = field.value.trim();
   const color = colorSelect.value;
   showPlaceMatches(query);
+  resultAreas = findApples.scope(query, selectedAreas());
   visibleApples = findApples(query, selected, color, selectedAreas());
+  updatePriceGuide();
   $("#clear").hidden = !field.value;
   $("#color-name").textContent = lang.colors[color] || lang.color;
   $(".color-select").classList.toggle("chosen", Boolean(color));
@@ -427,6 +440,7 @@ function route() {
     document.title = lang.title;
     if (modal.open) {
       modal.close();
+      modal.replaceChildren();
       if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
     }
     openedHere = false;
