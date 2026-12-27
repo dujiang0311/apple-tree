@@ -1,5 +1,15 @@
 // 每条为一个可检索条目。部分常见商品名和产区名称也收作入口，正文注明其含义。
 const references = {
+  "storeSM": ["三元区发改局","https://www.smsy.gov.cn/zwgk/jgysf/msjgxx/202612/t20261215_2343412.htm"],
+  "storeYX": ["阳新县发改局","https://www.yx.gov.cn/zfxxgk/fdzdgknr/gysyjs/jcxx_11106/jgjcxx_11107/202612/t20261203_1378528.html"],
+  "coldStore": ["中果网 · 东方财富转载","https://qhweb.eastmoney.com/news/202612253964225461.html"],
+  "baojiPrice": ["宝鸡市果业蔬菜发展中心","https://nyncj.baoji.gov.cn/zzzb/scdt/202612/t20261207_1322235.html"],
+  "yiyuanPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26122512/EB08B397089D10DD.html"],
+  "galaPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26080510/235817F202AD1E7F.html"],
+  "liquanPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26093012/BDB960FAA2F2EB64.html"],
+  "huaniuPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26092212/C7BB51D19AF7B389.html"],
+  "dalianPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26121813/B91F4E0B17F1A2F1.html"],
+  "jingchuanPrice": ["我的钢铁网 · 农产品","https://ncp.mysteel.com/a/26103012/74C6A5D558C256A5.html"],
   fuxian: ["陕西地方志 · 富县", "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/sxdelpdf/dyas_16203/202105/P020240923627201928074.pdf#page=135"],
   liuwang: ["青岛西海岸新区 · 六汪镇", "https://www.xihaian.gov.cn/ywdt/jzdt/202508/t20250821_10069708.shtml"],
   qingyang: ["中新网 · 庆阳宁县", "https://www.gs.chinanews.com.cn/news/2024/11-01/376193.shtml"],

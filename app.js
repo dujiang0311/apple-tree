@@ -86,20 +86,55 @@ function regionNote(area) {
       '<a href="#apple/' + apple.id + '">' + lang.entry(apple).name + '</a>').join("") +
     '</div><div class="sources">' + area.sources.map(reference).join("") + '</div></section>';
 }
+function pickProvince(id) {
+  if (findApples.locations(field.value)) field.value = "";
+  changeRegions(id || "china");
+}
+const markMap = setupMap(pickProvince, id => placeName(byProvince.get(id)));
+function showMap(current) {
+  markMap(provinceId);
+  const buttons = $("#province-links");
+  if (buttons.lang !== lang.code) {
+    buttons.lang = lang.code;
+    buttons.innerHTML = provinces.map(placeButton).join("");
+  }
+  for (const button of buttons.children) {
+    const province = byProvince.get(button.dataset.place);
+    button.classList.toggle("unlisted", !province.areas.length);
+    button.setAttribute("aria-pressed", String(province.id === provinceId));
+    button.title = province.areas.length ? placeName(province) : lang.noArea;
+  }
+  const areas = current?.areas || regions;
+  const ids = new Set(areas.flatMap(a => a.varieties));
+  const heading = '<h3>' + (current ? placeName(current) : lang.mapAll) + '</h3>';
+  const sample = current && prices.find(p => areas.some(a => a.id === p.area));
+  const example = sample ? '<div class="map-quote"><b>' +
+    lang.entry(apples.find(a => a.id === sample.apple)).name + ' · ' + priceRange(sample) + lang.priceUnits +
+    '</b><span>' + lang.channels[sample.channel] + ' · ' + sample.date + '</span><span>' +
+    sample.labels[lang.code] + '</span>' + reference(sample.source) + '</div>' : "";
+  $("#map-result").innerHTML = heading + (ids.size
+    ? '<p>' + lang.mapSummary(areas.length, ids.size) + '</p>' +
+      (current ? '<div class="local-apples">' + apples.filter(a => ids.has(a.id)).map(a =>
+        '<a href="#apple/' + a.id + '">' + lang.entry(a).name + '</a>').join("") + '</div>' : '') +
+      (current ? example || '<small>' + lang.noLocalPrice + '</small>' : "") +
+      '<button data-action="results">' + lang.jump + icon("arrow") + '</button>'
+    : '<p>' + lang.noArea + '</p><small>' + lang.noAreaHelp + '</small>');
+}
 function showRegions() {
   const current = byProvince.get(provinceId);
   $(".origin-toggle").setAttribute("aria-expanded", String(browseChina));
   $("#regional").hidden = !browseChina;
   $("#all-world").hidden = !browseChina;
-  $("#coverage").textContent = lang.coverage(provinces.length, regions.length);
+  $("#coverage").textContent = lang.coverage(provinces.filter(p => p.areas.length).length, regions.length);
   $("#popular").innerHTML = ["shaanxi","shandong","gansu","xinjiang"].map(id => placeButton(byProvince.get(id))).join("");
   $("#popular").hidden = browseChina;
   if (!browseChina) return;
+  showMap(current);
   $("#province").innerHTML = '<option value="">' + lang.allProvinces + '</option>' + placeOptions(provinces);
   $("#province").value = provinceId;
-  $("#area").innerHTML = '<option value="">' + (current ? lang.allAreas : lang.selectProvince) + '</option>' +
+  $("#area").innerHTML = '<option value="">' + (current ? (current.areas.length ? lang.allAreas : lang.noArea) : lang.selectProvince) + '</option>' +
     (current ? placeOptions(current.areas) : "");
-  $("#area").disabled = !current;
+  $("#area").disabled = !current?.areas.length;
   $("#area").value = areaId;
   $("#compare-label").hidden = !areaId;
   if (areaId) {
@@ -112,9 +147,9 @@ function showRegions() {
     $("#compare").value = compareId;
     $("#regional-notes").innerHTML = '<div class="place-notes">' + selectedAreas().map(regionNote).join("") + '</div>';
   } else {
-    const list = current?.areas || provinces;
-    $("#regional-notes").innerHTML = '<p>' + lang.regionGuide + '</p><div class="place-links">' +
-      list.map(placeButton).join("") + '</div>';
+    const list = current?.areas || provinces.filter(p => p.areas.length);
+    $("#regional-notes").innerHTML = list.length ? '<p>' + lang.regionGuide + '</p><div class="place-links">' +
+      list.map(placeButton).join("") + '</div>' : "";
   }
 }
 function showPlaceMatches(query) {
@@ -127,7 +162,7 @@ function showPlaceMatches(query) {
     ? [parent, ...matches] : matches;
   box.innerHTML = '<span>' + lang.examples + '</span>' + items.map(placeButton).join("");
 }
-$("#province").onchange = event => changeRegions(event.target.value || "china");
+$("#province").onchange = event => pickProvince(event.target.value);
 $("#area").onchange = event => changeRegions(event.target.value || provinceId, compareId);
 $("#compare").onchange = event => changeRegions(areaId, event.target.value);
 
@@ -217,11 +252,34 @@ function names(copy, dialog = false) {
   return (dialog ? '<h2 id="dialog-title">' : '<h2>') + copy.name + '</h2><i lang="' +
     copy.subtitleLang + '">' + copy.subtitle + '</i>';
 }
+function priceCard(apple) {
+  if (!browseChina) return "";
+  const local = priceSamples(apple.id, selectedAreas());
+  const p = local[0];
+  if (!p) return '<span class="price compact missing">' + lang.noLocalPrice + '</span>';
+  return '<span class="price compact"><strong>' + priceRange(p) + lang.priceUnits + '</strong><span>' +
+    lang.channels[p.channel] + ' · ' + p.date + '</span><span>' + p.labels[lang.code] + '</span>' +
+    (local.length > 1 ? '<span>' + lang.priceMore(local.length - 1) + '</span>' : "") + '</span>';
+}
+function priceDetails(apple) {
+  const all = priceSamples(apple.id);
+  const local = priceSamples(apple.id, selectedAreas()).filter(p => p.area);
+  const stores = all.filter(p => p.channel === "retail");
+  function rows(samples) {
+    return samples.map(p => '<div class="price"><strong>' + priceRange(p) + lang.priceUnits +
+      '</strong><span>' + lang.channels[p.channel] + ' · ' + p.date + '</span><span>' + p.labels[lang.code] +
+      '</span><span class="sources">' + reference(p.source) + '</span></div>').join("");
+  }
+  if (!all.length) return '<p class="price-empty">' + lang.priceTitle + ' · ' + lang.noPrice + '</p>';
+  return '<section class="prices"><h3>' + lang.priceTitle + '</h3><p>' + lang.priceGuide + '</p>' +
+    (stores.length ? '<h4>' + lang.retailInfo + '</h4>' + rows(stores) : '') +
+    '<h4>' + lang.originPrice + '</h4>' + (local.length ? rows(local) : '<p>' + lang.noLocalPrice + '</p>') + '</section>';
+}
 function card(apple) {
   const copy = lang.entry(apple);
   return '<a href="#apple/' + apple.id + '" class="card" aria-label="' + lang.view(copy.name) + '">' +
     '<span class="number">No. ' + apple.number + '</span>' + painting(apple) +
-    names(copy) + tags(apple) + locationLabel(apple) + '</a>';
+    names(copy) + tags(apple) + locationLabel(apple) + priceCard(apple) + '</a>';
 }
 function render() {
   const query = field.value.trim();
@@ -241,6 +299,10 @@ function render() {
   $("#count").innerHTML = lang.count(visibleApples.length);
   $("#cards").innerHTML = visibleApples.map(card).join("");
   $("#empty").hidden = visibleApples.length > 0;
+  const missing = Boolean(provinceId && !byProvince.get(provinceId).areas.length);
+  $("#empty h2").textContent = missing ? lang.noArea : lang.empty;
+  $("#empty p").textContent = missing ? lang.noAreaHelp : lang.hint;
+  $(".options").hidden = missing;
 }
 function searchFor(query = "", flavor = "") {
   field.value = query;
@@ -289,7 +351,7 @@ function detail(apple) {
     '</div><div class="detail-name"><span class="number">No. ' + apple.number + '</span>' +
     names(copy, true) + tags(apple) + '</div></div><div class="body-text">' + typeRow + aliasRow +
     '<h3>' + lang.features + '</h3><p>' + copy.intro + '</p><h3>' + lang.flavor + '</h3><p>' + copy.taste +
-    '</p>' + harvestNote(apple) + localRecords(apple) +
+    '</p>' + harvestNote(apple) + priceDetails(apple) + localRecords(apple) +
     '<div class="sources">' + lang.sources + ' ' + apple.sources.map(reference).join(" ") + '</div></div>' +
     (pool.length > 1 ? '<div class="pager">' + neighbor(-1) + '<span>' + (position + 1) + ' / ' + pool.length + '</span>' + neighbor(1) + '</div>' : "") +
     '</article>';
@@ -385,6 +447,10 @@ document.addEventListener("click", event => {
   }
   const action = button.dataset;
   if (action.action === "language") switchLanguage();
+  else if (action.action === "results") {
+    $(".toolbar").scrollIntoView({block:"start"});
+    $("#cards").focus({preventScroll:true});
+  } else if (action.place && button.closest("#province-links")) pickProvince(action.place);
   else if (action.place) {
     if (findApples.locations(field.value)) field.value = "";
     changeRegions(action.place, "", true);

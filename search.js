@@ -41,7 +41,7 @@ const tasteTerms = {
 function tokens(query) {
   return query.replace(tastePair, "$1 ")
     .replace(/\b(crisp|sweet|tart)\s*(?:&|and)\s*(sweet|crisp|tart)\b/gi, "$1$2")
-    .replace(/\b(low acid|light crunch|mildly sweet|fine grained|feng county|ji county|ning county|fu county|inner mongolia)\b/gi, match => normalize(match))
+    .replace(/\b(low acid|light crunch|mildly sweet|fine grained|feng county|ji county|ning county|fu county|inner mongolia|hong kong)\b/gi, match => normalize(match))
     .split(/[\s,，、+&]+/).map(normalize)
     .filter(term => term && !/^apples?$/.test(term));
 }
@@ -56,12 +56,15 @@ function indexRegions(provinces) {
     return {area, keys: new Set(keys.map(normalize))};
   }));
   const known = new Set(entries.flatMap(item => [...item.keys]));
+  for (const parent of provinces) {
+    for (const name of Object.values(parent.names)) known.add(normalize(name));
+  }
   const cnPrefixes = [...known].filter(word => /^[\u4e00-\u9fff]{2,}$/.test(word)).sort((a,b) => b.length - a.length);
   function parse(query) {
     const placeWords = [], terms = [];
     for (const term of tokens(query)) {
       if (known.has(term)) { placeWords.push(term); continue; }
-      const plain = term.replace(/维吾尔自治区|回族自治区|自治区|[省市县区]/g, "");
+      const plain = term.replace(/特别行政区|维吾尔自治区|回族自治区|自治区|[省市县区]/g, "");
       if (known.has(plain)) { placeWords.push(plain); continue; }
       const first = cnPrefixes.find(name => plain.startsWith(name));
       if (!first) { terms.push(term); continue; }

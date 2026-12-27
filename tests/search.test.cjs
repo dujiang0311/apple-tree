@@ -78,8 +78,8 @@ test("中英文条目、风味和产区资料均已翻译，原有分享链接�
 });
 
 test("地区和别名不会重复计数，国家、省区、产地、叠加筛选和换区", () => {
-  assert.equal(provinces.length, 19);
-  assert.equal(regions.length, 61);
+  assert.equal(provinces.length, 34);
+  assert.equal(regions.length, 62);
   assert.equal(new Set([...regions, ...provinces].map(a => a.id)).size, regions.length + provinces.length);
   const ids = list => list.map(a => a.id).sort();
   for (const province of provinces) {

@@ -9,19 +9,26 @@
 ## 逛图鉴
 
 - 搜「鸡心果」或「锦绣海棠」都能找到塞外红。试试「洛川 脆甜」「山东 烟台」「Fuji 多汁」或「juicy」，还能叠加果皮颜色和风味筛选。
-- 点「中国苹果产区」，先选省区市，再选代表产地。选择「对照产地」后，两地各自列出当地特点、苹果和资料来源。下方卡片合并显示，两地共有的品种只计一次。
+- 点「中国地图」，在地图上或列表里选省区市，再选代表产地。选择「对照产地」后，两地各自列出当地特点、苹果和资料来源。下方卡片合并显示，两地共有的品种只计一次。
 - 打开[红富士](https://dujiang0311.github.io/apple-tree/#apple/fuji)，查看口感、采收参考和中国种植记录。地址栏可分享当前品种与所选地区。旧的品种、[风味指南](https://dujiang0311.github.io/apple-tree/#flavors)和关于页面链接仍可使用。
 - 在首页或详情内切换语言，搜索词、筛选和当前品种都会保留。指定链接语言优先于本机选择，首次访问默认中文。浏览器只保存语言偏好。
 
+## 地图与价格
+
+- [点击中国地图](https://dujiang0311.github.io/apple-tree/?region=china#guide)可选 34 个省级地区，空白地区说明当前尚未收录。小区域可以用列表，地图获焦后方向键切换，回车选中。点击识别结合图面色彩和就近位置，边界处请核对已选地区。
+- 地图原图来自[天地图·北京标准地图服务](https://beijing.tianditu.gov.cn/bzdt/)，[原文件](https://beijing.tianditu.gov.cn/bzdt/img/homeimg/china.jpg)保留审图号 GS(2016)2923 号及自然资源部监制标注。地图不适用项目 MIT 许可。选区提示由网页单独显示。再使用请遵守原站标准地图使用说明。
+- [陕西产地报价](https://dujiang0311.github.io/apple-tree/?region=shaanxi#guide)及详情页标明地点、时间、规格、渠道和来源。价格文件 `prices.js` 收录 2026 年 8 至 12 月的 17 组历史样本，涉及 6 个条目。以人民币元/斤（500 克）显示，公斤价除以 2。超市零售区间取同日同规格各店实报最低与最高值，未注明产地的销售记录不参与产地筛选。不同地区、日期、等级与渠道分别列出，缺失时不估价。
+- Map of China © original provider, GS(2016)2923, supervised by the Ministry of Natural Resources. The map is excluded from the code license. Price samples are historical, in CNY per 500 g. Retail locations and production areas are kept separate.
+
 ## 收录范围
 
-中国地区索引目前包含 **19 个省区市、61 个代表产地**，关联到图鉴的 **37 个条目**。部分记录来自育种试验、历史地方志和示范园，覆盖范围以链接资料为准。各地还有许多未收录的果园与品种。
+中国地区索引目前包含 **19 个省区市、62 个代表产地**，关联到图鉴的 **37 个条目**。部分记录来自育种试验、历史地方志和示范园，覆盖范围以链接资料为准。各地还有许多未收录的果园与品种。
 
 产区名称、商品名和栽培品种各有含义。阿克苏是产区，部分富士能长出俗称“冰糖心”的半透明果肉。花牛是天水多个元帅系苹果的地域名称。常见别名合并检索，部分富士系选种归入同一条目。56 个条目提供了有依据的采收时间，地点或资料来源与时间一同展示。实际成熟时间会因地点、年份和天气变化。
 
 ## Explore in English
 
-Browse [60 illustrated entries](https://dujiang0311.github.io/apple-tree/?lang=en) or [compare two growing areas](https://dujiang0311.github.io/apple-tree/?lang=en&region=luochuan&compare=qixia#guide). Search in either language, mix names and tasting terms, or explore 61 selected growing areas across 19 Chinese provincial-level regions. The records include orchard trials and regional designations. Harvest dates apply to the listed location or source. Individual sources may be in other languages.
+Browse [60 illustrated entries](https://dujiang0311.github.io/apple-tree/?lang=en) or [compare two growing areas](https://dujiang0311.github.io/apple-tree/?lang=en&region=luochuan&compare=qixia#guide). Search in either language, mix names and tasting terms, or explore 62 selected growing areas across 19 Chinese provincial-level regions. The records include orchard trials and regional designations. Harvest dates apply to the listed location or source. Individual sources may be in other languages.
 
 ## 本地运行
 

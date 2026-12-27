@@ -33,9 +33,12 @@ area("yichuan", "宜川", "Yichuan", "延安 Yanan", "qincui ruixue",
 area("baota", "宝塔", "Baota", "延安 Yanan 陈团沟", "saiwaihong fuji",
   "陈团沟村的山地果园把采摘季拉得很长，八月从小巧的鸡心果开始，十月底还有晚熟富士。",
   "One hillside orchard in Chentuangou stretches its season from tiny Saiwaihong in August to late Fuji in October.", "baota");
-area("liquan", "礼泉", "Liquan", "咸阳 Xianyang", "ruixue ruixianghong",
+area("liquan", "礼泉", "Liquan", "咸阳 Xianyang", "ruixue ruixianghong gala fuji huashuo",
   "火烧寨村的合作社把老果树改接了瑞香红和瑞雪。一红一黄，能在同一处果园比较两种果香。",
-  "Growers in Huoshaozhai grafted Ruixianghong and Ruixue onto older trees. Both colors now grow in the same orchard.", "liquan");
+  "Growers in Huoshaozhai grafted Ruixianghong and Ruixue onto older trees. Both colors now grow in the same orchard.", "liquan galaPrice liquanPrice");
+area("baoji", "宝鸡产区", "Baoji", "宝鸡 Baoji", "fuji ruixue ruixianghong",
+  "宝鸡市的果品月报把富士、瑞雪和瑞香红分开记录。看出库报价时，还要留意果径的差别。",
+  "Baoji’s fruit bulletin tracks Fuji, Ruixue and Ruixianghong separately. Check the fruit size alongside each storage price.", "baojiPrice");
 area("feng-county", "凤县", "Feng County, Baoji", "宝鸡 Baoji 唐藏 Fengxian FengCounty", "qincui ruixue fuji",
   "唐藏镇的果园里，烟富 8 号和秦脆、瑞雪一起种植。这里把烟富 8 号归在富士系中。",
   "Tangzang orchards grow Qincui and Ruixue alongside Yanfu No. 8, shown here under the Fuji family.", "fengxian gi283");
@@ -117,9 +120,9 @@ area("gongliu", "伊犁巩留", "Gongliu, Ili", "伊犁 巩留 Ili Yili Gongliu"
   "巩留的示范园用矮树密植，八月就能看到嘎啦着色成熟。园里还种着寒富和富士。",
   "Gala ripens in August at Gongliu’s demonstration orchard. Closely spaced dwarf trees also bear Hanfu and Fuji.", "gongliu");
 province("liaoning", "辽宁", "Liaoning");
-area("wafangdian", "瓦房店东马屯", "Dongmatun, Wafangdian", "大连 瓦房店 东马屯 许屯 Dalian Dongmatun Wafangdian", "ralls-janet fuji venus-gold",
+area("wafangdian", "瓦房店", "Wafangdian", "大连 瓦房店 东马屯 许屯 Dalian Dongmatun Wafangdian", "ralls-janet fuji venus-gold hanfu",
   "东马屯村种苹果已有百余年。国光脆而带酸，红富士汁多，黄金维纳斯则以细腻的果肉和香气见长。",
-  "Dongmatun has grown apples for over a century. Compare tart Ralls Janet, juicy Fuji and fragrant, fine-textured Venus Gold.", "guoguang");
+  "Dongmatun has grown apples for over a century. Compare tart Ralls Janet, juicy Fuji and fragrant, fine-textured Venus Gold.", "guoguang dalianPrice");
 area("xinmin", "新民新农", "Xinnong, Xinmin", "沈阳 新民 新农 Shenyang Xinmin Xinnong", "hanfu",
   "新农寒富的地方标准覆盖新民的几个乡镇，果皮从鲜红到深红。寒富由沈阳农业大学选育，能适应冷凉气候。",
   "The Xinnong Hanfu standard spans several towns in Xinmin. This cold-hardy apple bred in Shenyang ranges from bright to deep red.", "xinnong syau");
@@ -237,5 +240,22 @@ area("minhe", "民和隆治", "Longzhi, Minhe", "海东 民和 隆治 Haidong Lo
 area("hualong", "化隆群科", "Qunke, Hualong", "海东 化隆 群科 Hualong Qunke Haidong", "fuji",
   "群科镇木哈村的果园在黄河岸边，果农改良坡地土壤、引水上山，深秋可以看到成片的红富士。",
   "At Muha by the Yellow River, growers improved the hillside soil and brought in irrigation. Fuji hangs on the trees into late autumn.", "hualong");
+
+// Keep every provincial-level choice accessible, including those without records.
+province("tianjin", "天津", "Tianjin");
+province("shanghai", "上海", "Shanghai");
+province("zhejiang", "浙江", "Zhejiang");
+province("anhui", "安徽", "Anhui");
+province("fujian", "福建", "Fujian");
+province("jiangxi", "江西", "Jiangxi");
+province("hubei", "湖北", "Hubei");
+province("hunan", "湖南", "Hunan");
+province("guangdong", "广东", "Guangdong");
+province("guangxi", "广西", "Guangxi");
+province("hainan", "海南", "Hainan");
+province("chongqing", "重庆", "Chongqing");
+province("taiwan", "台湾", "Taiwan");
+province("hongkong", "香港", "Hong Kong");
+province("macau", "澳门", "Macao");
 
 if (typeof module !== "undefined") module.exports = {provinces, regions};

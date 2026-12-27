@@ -466,3 +466,53 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
   :root { scroll-behavior: auto }
   *,*::before,*::after { animation: none !important; transition: none !important }
 }
+/* The map stays a single unedited image. The ring is a movable UI focus cue. */
+#china-map { margin-top: 16px; background: #fffef9; border: 1px solid var(--edge); border-radius: 18px; padding: 12px; display: grid; grid-template-columns: minmax(0, 800px) minmax(280px, 1fr); align-items: start; gap: 20px }
+#china-map figure { min-width: 0; margin: 0 }
+#map-surface { position: relative; background: white; cursor: pointer; touch-action: manipulation; border-radius: 9px }
+#map-image { display: block; width: 100%; max-width: 800px; height: auto; user-select: none }
+#map-ring { position: absolute; transform: translate(-50%,-50%); border: 3px solid var(--red); width: 29px; height: 29px; border-radius: 50%; box-shadow: 0 0 0 2px #fffdf4, 0 4px 8px #55291644; pointer-events: none }
+#china-map figcaption { display: flex; flex-wrap: wrap; gap: 5px 12px; justify-content: space-between; padding: 9px 4px 1px; font-size: 12px; line-height: 1.5; color: #615e4e }
+#china-map figcaption a:hover { text-decoration: underline }
+.map-info { padding: 16px 16px 12px 0; min-width: 0; color: var(--olive) }
+.map-heading { display: flex; gap: 6px; align-items: center; line-height: 1.4; font-weight: 600; font-size: 17px }
+#map-focus:not(:empty) + span { display: none }
+#map-help,#map-result small { display: block; font-size: 13px; line-height: 1.7; color: #6d6958; margin-top: 6px }
+#map-result { margin: 15px 0; padding: 18px; border-radius: 15px; background: #f6f4e8 }
+#map-result h3 { margin-bottom: 8px; font-size: 28px; color: var(--ink) }
+#map-result p { font-size: 15px }
+#map-result .local-apples { margin-top: 14px }
+#map-result .local-apples a { background: #fffdf7; padding: 6px 12px }
+#map-result button { margin-top: 11px; display: flex; align-items: center; font-size: 15px; gap: 7px; min-height: 38px; font-weight: 600; color: var(--red) }
+#province-index summary { font-size: 14px; min-height: 40px; cursor: pointer; line-height: 1.6; padding: 8px 0 }
+#province-links { gap: 6px; margin-top: 4px }
+#province-links button { min-height: 40px; padding: 7px 13px }
+#province-links .unlisted { background: #f4f2ec; color: #726c5e }
+#province-links [aria-pressed="true"] { background: var(--olive); color: white }
+#price-guide { color: #77543f }
+.price { display: flex; flex-direction: column; line-height: 1.6; gap: 2px; font-size: 14px; overflow-wrap: anywhere }
+.price strong { color: #9f4229; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums }
+.price.compact { margin-top: 13px; border-top: 1px dashed #e2dbc6; padding: 10px 4px 0; font-size: 12px; text-align: center; color: #655f4b; width: 93% }
+.price.compact.missing,.body-text .price-empty { font-size: 13px; color: #787463 }
+.body-text .prices > p { font-size: 13px; line-height: 1.65; color: #686551 }
+.prices h4 { margin: 16px 0 6px; color: #495d39; font-weight: 600; font-size: 15px }
+.prices .price { padding: 12px 15px; background: #f5f3e7; border-radius: 12px; margin-top: 7px }
+.prices .sources { padding: 0; margin: 2px 0 0; border: 0; font-size: 13px }
+@media(max-width:900px) {
+  #china-map { grid-template-columns: minmax(0,1fr); gap: 0; padding: 9px }
+  #china-map figure { width: 100%; max-width: 800px; margin: auto }
+  .map-info { padding: 9px 4px 0 }
+  #map-help { margin-top: 3px }
+  #map-ring { width: 18px; height: 18px; border-width: 2px }
+  #map-result { padding: 12px; margin: 10px 0 3px }
+  #map-result h3 { display: inline; font-size: 22px; margin-right: 10px }
+  #map-result p { display: inline; font-size: 14px }
+  #map-result .local-apples { margin-top: 8px }
+  #map-result button { margin-top: 4px }
+  .price.compact strong { font-size: 14px }
+  .price.compact.missing { font-size: 12px }
+}
+.map-quote { display: grid; gap: 3px; margin-top: 12px; font-size: 13px; color: #66593f; line-height: 1.55 }
+.map-quote b { font-size: 15px; color: #964027 }
+.map-quote a { color: #4b6038; text-decoration: underline; text-underline-offset: 3px; width: fit-content }
+#cards:focus { outline: none }
