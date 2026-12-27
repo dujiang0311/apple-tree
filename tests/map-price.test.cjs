@@ -8,7 +8,7 @@ const {prices,priceRange,priceSamples} = require("../prices.js");
 test("地图、省区市列表和产地索引对应", () => {
   assert.equal(Object.keys(targets).length, 34);
   assert.deepEqual(Object.keys(targets).sort(), provinces.map(p => p.id).sort());
-  assert.equal(provinces.filter(p => p.areas.length).length, 19);
+  assert.equal(provinces.filter(p => p.areas.length).length, 20);
 });
 test("计价按 500 克换算，每条样本保留规格、时间和来源", () => {
   assert.equal(priceRange({unit:"kg",values:[10.2,7.4,8]}), "3.70–5.10");

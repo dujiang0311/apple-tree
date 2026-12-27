@@ -1,5 +1,52 @@
 // 每条为一个可检索条目。部分常见商品名和产区名称也收作入口，正文注明其含义。
 const references = {
+  "polandGI": ["波兰农产品质量检验局 · 格鲁耶茨苹果","https://www.gov.pl/web/wijhars-warszawa/jablka-grojeckie---od-12-lat-z-unijnym-znakiem-chog"],
+  "kentGarden": ["肯特郡旅游局 · 国家果树种质资源库","https://www.visitkent.co.uk/businesses/brogdale-collections"],
+  "nzreg": ["Pinehaven · 格雷镇果园","https://www.pinehavenorchards.co.nz/index.html"],
+  "jazzNZ": ["T&G · 爵士产区","https://tandg.global/new-season-new-look-for-jazz-apple/"],
+  "gb1": ["英国国家果树种质资源库 · 埃格蒙特金锈","https://www.nationalfruitcollection.org.uk/full2.php?fruit=apple&id=1817"],
+  "gb2": ["英国国家果树种质资源库 · 发现","https://nationalfruitcollection.org.uk/full2.php?fruit=apple&id=1584"],
+  "gb3": ["英国国家果树种质资源库 · 伍斯特梨形苹","https://www.nationalfruitcollection.org.uk/full2.php?fruit=apple&id=6920"],
+  "gb4": ["英国国家果树种质资源库 · 阿什米德籽苹","https://www.nationalfruitcollection.org.uk/full2.php?fruit=apple&id=230"],
+  "gb5": ["英国国家果树种质资源库 · 布伦海姆橙苹","https://nationalfruitcollection.org.uk/full2.php?fruit=apple&varid=625"],
+  "gb6": ["英国国家果树种质资源库 · 兰伯恩勋爵","https://www.nationalfruitcollection.org.uk/full2.php?fruit=apple&varid=3624"],
+  "it1": ["南蒂罗尔苹果协会 · 品种表","https://www.suedtirolerapfel.com/media/5cd22dd1-a15c-476f-8207-f0a04950037d/poster-variety-south-tyrol-apples.pdf#page=1"],
+  "au1": ["澳大利亚苹果协会 · 品种","https://www.aussieapples.com.au/varieties/"],
+  "gunma": ["群马县 · 本地育成品种","https://aic.pref.gunma.jp/kajyuen/variety/"],
+  "akibaeJA": ["日本全农长野 · 秋映","https://www.nn.zennoh.or.jp/products/fruits/apple/akibae"],
+  "korea": ["韩国农村振兴厅 · 阿里水","https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&currPage=66&dataNo=100000802928&mode=updateCnt&prgId=day_farmprmninfoEntry&searchEDate=&searchKey=&searchOrgDeptKey=org&searchOrgDeptVal=&searchSDate=&searchVal="],
+  "kr4": ["礼山郡农业技术中心 · 试验园","https://www.yesan.go.kr/farm/sub01_02_03_10.do"],
+  "us3": ["华盛顿苹果协会 · 卡梅奥","https://waapple.org/varieties/cameo/"],
+  "usAmb": ["华盛顿苹果协会 · 安布罗西亚","https://waapple.org/varieties/ambrosia/"],
+  "can5": ["不列颠哥伦比亚省 · 苹果","https://buybc.gov.bc.ca/commodities/apples/"],
+  "can": ["安大略苹果种植者协会 · 用途表","https://www.onapples.com/images/Usage-Guide.pdf#page=1"],
+  "can4": ["安大略省农业厅 · 苹果","https://www.ontario.ca/foodland/food/apples"],
+  "au7": ["新西兰 Luv’ya 果园 · 心动","https://luvya.co.nz/our-fruit/smitten"],
+  "nz5": ["新西兰 Luv’ya 果园 · 尼尔森","https://luvya.co.nz/our-region"],
+  "au6": ["Bravo · 育种与果园","https://bravoapples.com.au/pride-of-australia/"],
+  "au8": ["Bravo · 风味","https://bravoapples.com.au/home-2023/"],
+  "waBreeding": ["西澳州初级产业与区域发展部 · 苹果育种","https://www.dpird.wa.gov.au/research/research-areas/horticulture-research/apple-breeding-program/"],
+  "victoria": ["维多利亚州果农协会 · 苹果","https://www.fgv.com.au/about/fruit-varieties/apples"],
+  "towns": ["高雄区农业改良场 · 苹果产地","https://www.kdais.gov.tw/ws.php?id=2974&print=Y"],
+  "kr5": ["韩国学术期刊索引 · 军威品种试验","https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003133119"],
+  "indiaa": ["印度国家园艺局 · 苹果品种","https://nhb.gov.in/bulletin_files/fruits/apple/app013.pdf#page=1"],
+  "usaNY": ["纽约州农业厅 · 苹果名录","https://agriculture.ny.gov/system/files/documents/2024/11/newyorkproductsforinstitutionalbuyers.pdf#page=8"],
+  "it2": ["Melinda · 诺恩谷金冠","https://melinda.it/en/apple/golden-delicious/"],
+  "fr1": ["利穆赞苹果协会","https://www.pomme-limousin.org/grand-cru-pomme/histoire-territoire/"],
+  "savoieFruit": ["萨瓦水果协会 · 地理标志苹果","https://www.pommespoiresdesavoie.fr/varietes-de-pomme-igp/"],
+  "girona": ["赫罗纳苹果协会 · 品种","https://pomadegirona.cat/es/nuestras-manzanas/"],
+  "bodensee": ["博登湖 · 埃夫纳果园","https://www.obsthof-effner.de/Obstsorten-in-unserem-Anbau/"],
+  "ger2": ["老地果乡 · 品种","https://www.altes-land.de/das-alte-land/obst-obstanbau/apfel/apfelsorten-im-alten-land/"],
+  "netherlands": ["伦森果园 · 贝蒂沃","https://www.fruitloonbedrijf-rensen.nl/appels/"],
+  "fland": ["哈斯彭豪 · 果园记录","https://wijngaardhof.be/12-perenboom-in-het-binnenhof/"],
+  "pl1": ["欧盟公报 · 格鲁耶茨苹果","https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=OJ%3AC%3A2010%3A322%3A0035%3A0040%3AEN%3APDF#page=2"],
+  "at": ["施蒂利亚苹果 · 品种指南","https://frisch-saftig-steirisch.at/daten/downloads/Sortenfolder_web.pdf#page=2"],
+  "nz4": ["新西兰 T&G · 采收产区","https://tandg.global/positive-global-demand-and-high-quality-crop-drive-strong-start-to-tgs-premium-apple-season/"],
+  "batlow": ["首都地区农夫市场 · 巴特洛","https://capitalregionfarmersmarket.com.au/listing/tree-tops-batlow-malcolm-rhonda-skein-stall/"],
+  "za": ["埃尔金谷 · 德内赫尔农场","https://www.dennegeur.co.za/"],
+  "scguide": ["圣卡塔琳娜州农研机构 · 苹果","https://publicacoes.epagri.sc.gov.br/ba/article/download/2241/2000/17777#page=10"],
+  "arg2": ["内格罗河省 · 果树统计","https://rionegro.gov.ar/download/archivos/00000253.pdf#page=17"],
+  "chile": ["圣克莱门特 · 智利南部果园","https://sclem.cl/manzanas/"],
   "storeSM": ["三元区发改局","https://www.smsy.gov.cn/zwgk/jgysf/msjgxx/202612/t20261215_2343412.htm"],
   "storeYX": ["阳新县发改局","https://www.yx.gov.cn/zfxxgk/fdzdgknr/gysyjs/jcxx_11106/jgjcxx_11107/202612/t20261203_1378528.html"],
   "coldStore": ["中果网 · 东方财富转载","https://qhweb.eastmoney.com/news/202612253964225461.html"],
@@ -116,7 +163,7 @@ const references = {
 };
 
 const apples = [];
-// 配图编号对应五张水彩画各自的十二个格子。展示顺序单独排列。
+// 配图编号对应八张水彩画各自的十二个格子。展示顺序单独排列。
 function variety(paint, id, name, english, aliases, colors, traits, intro, taste, sources, keywords = "") {
   apples.push({
     paint: paint - 1, id, name, english, aliases, colors, tags: traits.split(" "),
@@ -307,6 +354,115 @@ variety(60, "huamei", "华美", "Huamei", "华美苹果", "红色 黄色", "酸�
   "郑州果树研究所用嘎啦和华帅育成的早熟品种。果面光滑，大半是鲜红色，剩下的地方露出淡黄色。",
   "黄白色的果肉细而松脆，汁水丰盈。酸甜交织，咽下后还能闻到轻轻的果香。", "huamei", "河南 郑州 早熟 松脆");
 
+variety(61, "miki-life", "未希", "Miki Life", "未希莱芙、未希ライフ", "红色", "酸甜 多汁",
+  "比津轻更早登场。青森弘前的果农用千秋和津轻育成了这种带红色条纹的早苹果。",
+  "咬开略硬，果汁随即涌出来。甜和酸都很清爽。", "aomori");
+variety(62, "kiou", "黄王", "Kiou", "きおう、Kio", "黄色", "清脆 多汁",
+  "一颗带光泽的黄苹果，亲本是王林和千秋。它在岩手育成，青森初秋就能采收。",
+  "肉质硬脆，一口很多汁。有人会从均衡的甜酸里尝出一点日本梨的味道。", "aomori");
+variety(63, "toki", "土岐", "Toki", "朱鹭、トキ", "黄色 粉色", "脆甜 浓香",
+  "金黄色的果皮有时会染上一小片橘红。它在五所川原育成，双亲是王林和富士。",
+  "甜味很足，咬开清脆多汁。先闻一闻，能找到王林那股浓郁果香。", "aomori");
+variety(64, "hoshi-no-kinka", "星之金币", "Hoshi no Kinka", "星の金貨、青森15号、あおり15", "黄色", "蜜甜 香甜",
+  "“星之金币”是青森为品种 Aori 15 注册的名字。果子金黄，大小适中，皮很薄。",
+  "连皮咬一口更容易感到皮薄。果肉甜度高，是青森晚秋的黄苹果。", "aomori");
+variety(65, "chestnut-crab", "栗香海棠", "Chestnut Crab", "Chestnut、栗子海棠", "红色 黄色", "小巧 浓香",
+  "在海棠果中算大个头，果皮有一层黄褐色果锈。明尼苏达大学在 1949 年推出了它。",
+  "味道集中，带着烤坚果般的香气。适合鲜吃，也可以煮成果泥。", "mn");
+variety(66, "freedom", "自由之风", "Freedom", "弗里登、Freedom苹果", "红色", "脆甜 多汁",
+  "明尼苏达的九月采收名单里有它。耐苹果黑星病，鲜吃、入菜都合适。",
+  "脆度和汁水都很突出，咬开先尝到清楚的甜味。", "mn");
+variety(67, "frostbite", "霜吻", "Frostbite", "弗罗斯特拜特、Frostbite™", "红色 黄色", "蜜甜 紧实",
+  "个子小，却能适应明尼苏达相当寒冷的地方。可以鲜食，也用来榨苹果汁。",
+  "果肉结实多汁，甜味很集中。切一小片也能尝得清楚。", "mn");
+variety(68, "liberty", "自由", "Liberty", "利伯蒂、自由苹果", "红色", "酸甜 紧实",
+  "一款能抵抗苹果黑星病的红苹果。明尼苏达州一般在十月初采收。",
+  "风味让人想到麦金托什，酸甜相衬，果肉咬起来更结实。", "mn oregon");
+variety(69, "regent", "摄政", "Regent", "里金特、摄政苹果", "红色 黄色", "清脆 多汁",
+  "红色条纹是辨认它的线索。明尼苏达大学在 1964 年推出，鲜吃或烹调都可以。",
+  "清脆，汁水足，甜和酸彼此衬托，切片吃也很爽口。", "mn");
+variety(70, "snowsweet", "雪甜", "SnowSweet", "SnowSweet®、雪甜苹果", "红色", "低酸 香甜",
+  "大个头，果皮泛着古铜红。切开后褐变慢，拌水果沙拉时不容易很快变色。",
+  "酸感轻，吃起来温和，果肉的甜味很容易辨认。", "mn");
+variety(71, "triumph", "凯旋", "Triumph", "特里安芙、凯旋苹果", "红色", "酸甜 酸爽",
+  "明尼苏达大学 2021 年推出的苹果，对黑星病有很好的耐受性，采后也耐储藏。",
+  "鲜吃时先有一股明快的酸，随后甜味把酸味托住，适合喜欢微酸的人。", "mn");
+variety(72, "zestar", "早星", "Zestar!", "Zestar、早星苹果", "红色 黄色", "酸甜 多汁",
+  "红色大果，明尼苏达的夏天将尽时就能采。适合跟稍晚成熟的蜜脆放在一起尝。",
+  "咬起来爽脆，果汁丰沛，甜味里有清楚的酸。", "mn oregon");
+variety(73, "egremont-russet", "埃格蒙特金锈", "Egremont Russet", "埃格蒙特锈苹、Egremont", "黄色 绿色", "紧实 浓香",
+  "表皮裹着黄褐色的果锈，摸上去有些粗。英国在 1872 年就有这种苹果的记录。",
+  "果肉紧实细密，汁水偏少，慢慢嚼会有浓厚的坚果香。", "gb1");
+variety(74, "discovery", "发现", "Discovery", "瑟斯顿八月、Thurston August", "红色 黄色", "细腻 多汁",
+  "最初在英国埃塞克斯的一座果园育成，曾叫“瑟斯顿八月”。在肯特郡，八月中旬就能采。",
+  "果肉细而结实，汁水充足，甜味柔和。", "gb2");
+variety(75, "worcester-pearmain", "伍斯特梨形苹", "Worcester Pearmain", "伍斯特、Worcester", "红色", "清甜 紧实",
+  "来自英国伍斯特附近的老品种，1874 年问世。红色果皮下是白色果肉。",
+  "咬开有些硬度，甜味清楚，汁水适中。", "gb3");
+variety(76, "ashmeads-kernel", "阿什米德籽苹", "Ashmead’s Kernel", "阿什米德、Ashmead's Kernel", "绿色 黄色", "多汁 浓香",
+  "约在 1700 年由英国格洛斯特的阿什米德医生育成。外皮常带一层褐色果锈。",
+  "果肉结实，咬开却有丰沛的汁水，果香饱满。", "gb4");
+variety(77, "blenheim-orange", "布伦海姆橙苹", "Blenheim Orange", "布伦海姆、Blenheim", "黄色 红色", "浓香 果香",
+  "约 1740 年发现于英国牛津郡。果个大，果肉呈奶白色，既能鲜吃也适合烹调。",
+  "果肉略粗，汁水偏少，独特的浓香在咀嚼时尤其突出。", "gb5");
+variety(78, "lord-lambourne", "兰伯恩勋爵", "Lord Lambourne", "兰伯恩、Lambourne", "红色 黄色", "多汁 香甜",
+  "英国贝德福德的莱克斯顿兄弟在 1907 年育成，中等个头，适合鲜吃。",
+  "果肉略带颗粒感，多汁又甜，嚼到最后还能闻到香气。", "gb6");
+variety(79, "elstar", "艾尔斯塔", "Elstar", "埃尔斯塔、艾尔斯塔苹果", "红色 黄色", "浓香 酸甜",
+  "在荷兰由金冠和英格丽玛丽杂交育成。南蒂罗尔的果园里也能找到这种带红晕的苹果。",
+  "果香先到，接着是丰沛的汁水，酸味和甜味都很鲜明。", "it1");
+variety(80, "topaz", "托帕兹", "Topaz", "黄玉、托帕斯", "红色 黄色", "酸甜 多汁",
+  "来自捷克，亲本是 Rubín 和 Vanda。在南蒂罗尔的品种名录中，也能找到它。",
+  "酸甜感鲜明，汁水多，咬开时能闻到明显的果香。", "it1");
+variety(81, "idared", "艾达红", "Idared", "爱达红、艾达莱德、Ida Red", "红色", "多汁 低酸",
+  "源自美国，亲本之一是红玉。它也在意大利南蒂罗尔种植，可以和红玉对照着尝。",
+  "咬开汁水很足，带着一点柔和的酸。", "it1");
+variety(82, "pinova", "皮诺娃", "Pinova", "皮诺瓦、皮诺娃苹果", "红色 黄色", "清脆 浓香",
+  "德国育成，亲本是 Clivia 和金冠。红色在黄底上晕开，常见略尖的果形。",
+  "果肉结实，咬开有脆响，香气浓郁。", "it1");
+variety(83, "kanzi", "坎齐", "Kanzi", "坎兹、Kanzi®", "红色 黄色", "酸甜 爽脆",
+  "这个商品名背后是来自比利时的嘎啦和布瑞本后代，意大利南蒂罗尔也有种植。",
+  "脆度突出，汁水很足，一口里能尝到嘎啦的甜和布瑞本的酸。", "it1 au1");
+variety(84, "rubens", "鲁本斯", "Rubens", "鲁宾斯、Rubens®", "红色 黄色", "酸甜 清香",
+  "意大利育成，嘎啦和艾尔斯塔的后代。Rubens 是销售时使用的商品名。",
+  "果味清新，酸甜之间有一丝香料般的气息。", "it1");
+variety(85, "oze-no-kurenai", "尾濑红", "Oze no Kurenai", "尾濑之红、おぜの紅", "红色", "酸甜 浓香",
+  "群马县的早熟苹果，果个大，外形整齐，上色也好。当地八月底就进入采收季。",
+  "甜味和酸味很协调，香气在早熟苹果里很容易辨认。", "gunma");
+variety(86, "benitsuru", "红鹤", "Benitsuru", "紅鶴、べにつる、Benizuru", "红色", "清脆 酸甜",
+  "群马县培育的红苹果。当地的采收期在尾濑红之后、群马名月之前。",
+  "果肉咬开有脆响，味道浓，适度的酸让果味更鲜明。", "gunma");
+variety(87, "slim-red", "纤红", "Slim Red", "细长红、スリムレッド", "红色", "多汁 细嫩",
+  "又细又长，像一只小圆筒。它和群马名月在群马的采收时间很接近。",
+  "皮柔软，连皮吃也轻松。果肉多汁，咬起来爽利，嚼起来细滑。", "gunma");
+variety(88, "akibae", "秋映", "Akibae", "あきばえ、秋映苹果", "红色", "紧实 浓香",
+  "长野的“苹果三兄弟”之一，另外两位是信浓甜和信浓金。千秋与津轻的后代，果色深红近黑。",
+  "果肉偏硬，香气丰厚，先尝到甜，再有一股较强的酸。", "akibaeJA");
+variety(89, "arisoo", "阿里水", "Arisoo", "阿里秀、아리수、Arisu", "红色", "酸甜 清甜",
+  "韩国的初秋苹果，果形端正，上色鲜红。礼山郡的果树试验园也收录了它。",
+  "甜味充足，同时保留适度的酸，二者在入口时很平衡。", "korea kr4");
+variety(90, "cameo", "卡梅奥", "Cameo", "卡米欧、Carousel", "红色 黄色", "酸甜 果香",
+  "果形像一颗心，奶橘色的底子上有红条纹。俄勒冈州的采收表也将它列作 Carousel。",
+  "甜里带酸，细尝有蜂蜜和柑橘的气息。", "us3 oregon");
+variety(91, "ambrosia", "安布罗西亚", "Ambrosia", "仙馔、安布洛西亚、神馔", "粉色 黄色", "低酸 脆甜",
+  "加拿大不列颠哥伦比亚省考斯顿的果园里偶然发现了它。橘黄底色上透出一片柔粉色。",
+  "酸度很低，甜味像蜜。果肉脆，咬下去又有一点柔和的弹性。", "can5 usAmb can oregon");
+variety(92, "spartan", "斯巴达", "Spartan", "斯巴坦、斯巴达苹果", "红色", "清脆 酸甜",
+  "深红色果皮是识别线索。加拿大安大略省的果农把它列入当地的鲜食苹果指南。",
+  "果肉脆，咬开时有一点清楚的酸，适合和低酸的安布罗西亚对着尝。", "can can4");
+variety(93, "northern-spy", "北方侦探", "Northern Spy", "北方间谍、北侦探", "红色 绿色", "脆甜 清脆",
+  "在安大略省的烘焙苹果里很受欢迎。切几片鲜吃，再用剩下的果肉烤一个苹果派。",
+  "新鲜果肉甜而脆，适合比较烤前和烤后的质地。", "can can4", "烘焙 苹果派");
+variety(94, "smitten", "心动", "Smitten", "斯密滕、Smitten™", "红色 黄色", "爽脆 清香",
+  "新西兰在上世纪九十年代培育的苹果。杏色和红色斑纹交织，剖开是淡黄果肉。",
+  "非常脆，闻起来有些像新割的青草和淡淡的玫瑰水，余味干净。", "au7 nz5 au1 victoria");
+variety(95, "bravo", "布拉沃", "Bravo", "布拉芙、ANABP 01、Bravo®、Soluna", "红色", "清脆 多汁",
+  "暗红色的澳大利亚苹果。Cripps Red 和皇家嘎啦的后代，品种编号 ANABP 01，达到相应等级的果实以 Bravo 出售。",
+  "果肉白，咬感清脆，汁水足，切片后也不容易迅速变褐。", "au6 au8 waBreeding");
+variety(96, "sundowner", "夕阳", "Sundowner", "克里普斯红、Cripps Red、Joya", "红色 绿色", "酸甜 清脆",
+  "Cripps Red 来自西澳州的育种计划。Sundowner 和 Joya 是同一品种不同的销售名称。",
+  "咬开时很脆，甜味和酸味都尝得出，可以鲜吃也能烘焙。", "waBreeding au1 victoria");
+
 // 同一品种在各地的采收时间不同。每条只举一地，找不到采收依据时只列产区。
 function harvest(ids, region, period, source) {
   for (const id of ids.split(" ")) {
@@ -366,5 +522,42 @@ harvest("miyu", "河南 · 郑州果树研究所资料", "7 月初");
 harvest("hongcuibao", "河南郑州", "7 月中旬");
 harvest("hongzhenzhu", "河南郑州", "7 月底");
 harvest("huamei", "河南 · 郑州果树研究所资料", "");
+
+harvest("miki-life", "日本青森", "8 月下旬至 9 月上旬");
+harvest("kiou", "日本青森", "9 月初");
+harvest("toki", "日本青森", "9 月底至 10 月上旬");
+harvest("hoshi-no-kinka", "日本青森", "10 月下旬至 11 月上旬");
+harvest("chestnut-crab", "美国明尼苏达州", "9 月上中旬");
+harvest("freedom", "美国明尼苏达州", "9 月");
+harvest("frostbite", "美国明尼苏达州", "9 月下旬至 10 月中旬");
+harvest("liberty", "美国明尼苏达州", "10 月上旬");
+harvest("regent", "美国明尼苏达州", "10 月上中旬");
+harvest("snowsweet", "美国明尼苏达州", "10 月中旬");
+harvest("triumph", "美国明尼苏达州", "9 月下旬");
+harvest("zestar", "美国明尼苏达州", "8 月下旬至 9 月上旬");
+harvest("egremont-russet", "英国肯特郡布罗格代尔", "9 月下旬");
+harvest("discovery", "英国肯特郡布罗格代尔", "8 月中旬");
+harvest("worcester-pearmain", "英国肯特郡布罗格代尔", "9 月初");
+harvest("ashmeads-kernel", "英国肯特郡布罗格代尔", "10 月上旬");
+harvest("blenheim-orange", "英国肯特郡布罗格代尔", "9 月下旬");
+harvest("lord-lambourne", "英国肯特郡布罗格代尔", "9 月中旬");
+harvest("elstar", "意大利南蒂罗尔", "");
+harvest("topaz", "意大利南蒂罗尔", "");
+harvest("idared", "意大利南蒂罗尔", "");
+harvest("pinova", "意大利南蒂罗尔", "");
+harvest("kanzi", "意大利南蒂罗尔", "");
+harvest("rubens", "意大利南蒂罗尔", "");
+harvest("oze-no-kurenai", "日本群马", "8 月下旬至 9 月上旬");
+harvest("benitsuru", "日本群马", "10 月上中旬");
+harvest("slim-red", "日本群马", "10 月下旬至 11 月上旬");
+harvest("akibae", "日本长野", "");
+harvest("arisoo", "韩国农村振兴厅资料", "9 月初");
+harvest("cameo", "美国俄勒冈州胡德河谷下游", "9 至 10 月");
+harvest("ambrosia", "美国俄勒冈州胡德河谷下游", "9 月中旬");
+harvest("spartan", "加拿大安大略省", "");
+harvest("northern-spy", "加拿大安大略省", "");
+harvest("smitten", "澳大利亚维多利亚州", "3 月");
+harvest("bravo", "澳大利亚西澳州曼吉马普", "");
+harvest("sundowner", "澳大利亚维多利亚州", "3 月");
 
 if (typeof module !== "undefined") module.exports = {apples, references};

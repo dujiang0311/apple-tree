@@ -1,6 +1,53 @@
 "use strict";
 
 const referenceNames = {
+  "polandGI": "Polish quality inspectorate · Grójec apples",
+  "kentGarden": "Visit Kent · National Fruit Collection",
+  "nzreg": "Pinehaven · Greytown",
+  "jazzNZ": "T&G · Jazz growing regions",
+  "gb1": "National Fruit Collection · Egremont Russet",
+  "gb2": "National Fruit Collection · Discovery",
+  "gb3": "National Fruit Collection · Worcester Pearmain",
+  "gb4": "National Fruit Collection · Ashmead’s Kernel",
+  "gb5": "National Fruit Collection · Blenheim Orange",
+  "gb6": "National Fruit Collection · Lord Lambourne",
+  "it1": "South Tyrol Apple Consortium · varieties",
+  "au1": "Aussie Apples · varieties",
+  "gunma": "Gunma · local cultivars",
+  "akibaeJA": "JA Nagano · Akibae",
+  "korea": "Korea RDA · Arisoo",
+  "kr4": "Yesan Agricultural Technology Center",
+  "us3": "Washington Apple Commission · Cameo",
+  "usAmb": "Washington Apple Commission · Ambrosia",
+  "can5": "Buy BC · Apples",
+  "can": "Ontario Apple Growers · usage guide",
+  "can4": "Foodland Ontario · apples",
+  "au7": "Luv’ya · Smitten",
+  "nz5": "Luv’ya · Nelson Tasman",
+  "au6": "Bravo · breeding and orchards",
+  "au8": "Bravo · apple profile",
+  "waBreeding": "Western Australia DPIRD · apple breeding",
+  "victoria": "Fruit Growers Victoria · apples",
+  "towns": "Kaohsiung DARES · highland apples",
+  "kr5": "Korea Citation Index · Gunwi trial",
+  "indiaa": "National Horticulture Board of India",
+  "usaNY": "New York State agriculture department",
+  "it2": "Melinda · Val di Non",
+  "fr1": "Pomme du Limousin",
+  "savoieFruit": "Syndicat des Fruits de Savoie · PGI apples",
+  "girona": "Poma de Girona · varieties",
+  "bodensee": "Obsthof Effner · Lake Constance",
+  "ger2": "Altes Land · apples",
+  "netherlands": "Rensen orchard · Betuwe",
+  "fland": "Wijngaardhof · Haspengouw",
+  "pl1": "EU Official Journal · Grójec apples",
+  "at": "Steirische Äpfel · variety guide",
+  "nz4": "T&G · New Zealand harvest regions",
+  "batlow": "Capital Region Farmers Market · Batlow",
+  "za": "Dennegeur Farms · Elgin Valley",
+  "scguide": "Epagri · Santa Catarina",
+  "arg2": "Río Negro · production report",
+  "chile": "San Clemente · southern Chile",
   "storeSM": "Sanyuan DRC",
   "storeYX": "Yangxin DRC",
   "coldStore": "Zhongguo Wang via Eastmoney",
@@ -117,6 +164,12 @@ const referenceNames = {
 };
 
 const places = {
+  "意大利南蒂罗尔": "South Tyrol, Italy",
+  "日本长野": "Nagano, Japan",
+  "韩国农村振兴厅资料": "Rural Development Administration, South Korea",
+  "加拿大安大略省": "Ontario, Canada",
+  "澳大利亚维多利亚州": "Victoria, Australia",
+  "澳大利亚西澳州曼吉马普": "Manjimup, Western Australia",
   "北京延庆": "Yanqing, Beijing, China",
   "辽宁兴城": "Xingcheng, Liaoning, China",
   "韩国水原": "Suwon, South Korea",
@@ -147,6 +200,11 @@ const places = {
 };
 
 const seasons = {
+  "8 月下旬至 9 月上旬": "Late August to early September",
+  "9 月底至 10 月上旬": "End of September to early October",
+  "9 月下旬至 10 月中旬": "Late September to mid-October",
+  "8 月中旬": "Mid-August",
+  "3 月": "March",
   "10 月 20 日后": "After October 20",
   "9 月初": "Early September",
   "9 月底": "Late September",
@@ -194,6 +252,114 @@ function note(intro, taste, aliases = "") {
 }
 
 const englishNotes = {
+  "miki-life": note(
+    "A striped apple bred in Hirosaki from Senshu and Tsugaru. It comes in just before Tsugaru.",
+    "A firm bite releases plenty of juice, with sweetness and acidity in easy balance."),
+  "kiou": note(
+    "This glossy yellow cross of Orin and Senshu was bred in Iwate. It ripens early in the Aomori autumn.",
+    "Firm and juicy with a sweet-tart balance. Its crunch reminds some tasters of Asian pears.", "Kio"),
+  "toki": note(
+    "Look for a faint coral blush on yellow skin. This cross of Orin and Fuji comes from Goshogawara.",
+    "A fragrant apple that takes after Orin, with a crisp bite and plenty of sweet juice."),
+  "hoshi-no-kinka": note(
+    "Aori 15 is sold under this Aomori trademark. The fruit is golden, with an unusually thin skin.",
+    "Try a bite with the peel on. The delicate skin gives way to a pronounced sweetness.", "Aori 15"),
+  "chestnut-crab": note(
+    "A large crabapple with a coat of russet. The University of Minnesota released it in 1949.",
+    "Rich and nutty, with a concentrated flavor that comes through in applesauce too.", "Chestnut"),
+  "freedom": note(
+    "A September pick in Minnesota, valued for its resistance to apple scab and for its versatility in the kitchen.",
+    "Sweet from the first bite, with a crisp break and lots of juice."),
+  "frostbite": note(
+    "A small apple that grows even in very cold parts of Minnesota. Used fresh and pressed for cider.",
+    "Firm, juicy flesh with an intense sweetness, even in a small slice."),
+  "liberty": note(
+    "A red apple with strong resistance to apple scab. It comes off the tree in early October in Minnesota.",
+    "Its balanced flavor recalls McIntosh, with a noticeably firmer bite."),
+  "regent": note(
+    "Look for red stripes. This 1964 Minnesota release works both fresh and cooked.",
+    "A crisp, juicy slice with sweetness and acidity in balance."),
+  "snowsweet": note(
+    "A large apple with a bronze-red blush. The flesh browns slowly after slicing, handy for a fruit salad.",
+    "The low acidity lets a mellow sweetness come through clearly."),
+  "triumph": note(
+    "Released by Minnesota in 2021, Triumph keeps well and has excellent tolerance to apple scab.",
+    "A lively tart edge balanced by sweetness, especially pleasant eaten fresh."),
+  "zestar": note(
+    "A large red apple picked at the end of summer in Minnesota. Try it alongside the later Honeycrisp.",
+    "A crunchy, juicy bite with a clear tang balancing the sweetness.", "Zestar"),
+  "egremont-russet": note(
+    "A classic English russet with a rough golden coat. Records go back to 1872.",
+    "Firm, fine-grained flesh with little juice and a rich, nutty flavor.", "Egremont"),
+  "discovery": note(
+    "Raised on a fruit farm in Essex and once called Thurston August. It ripens in August in Kent.",
+    "Firm, fine-textured and juicy, with an easy sweetness.", "Thurston August"),
+  "worcester-pearmain": note(
+    "This English dessert apple was introduced in 1874 near Worcester. Beneath the red skin the flesh is white.",
+    "Firm with a little juice and a pleasant sweetness.", "Worcester"),
+  "ashmeads-kernel": note(
+    "Raised around 1700 by Dr Ashmead in Gloucester. A fine russet often covers the skin.",
+    "Firm flesh gives way to a rush of juice and a rich perfume."),
+  "blenheim-orange": note(
+    "Discovered in Oxfordshire around 1740. A large, creamy-fleshed apple for both the table and the kitchen.",
+    "A slightly coarse, dry bite gives way to a distinctive, full aroma.", "Blenheim"),
+  "lord-lambourne": note(
+    "Raised by the Laxton brothers in Bedford in 1907. A medium-sized dessert apple.",
+    "Slightly coarse flesh, plenty of juice and a sweet, fragrant finish.", "Lambourne"),
+  "elstar": note(
+    "This Dutch cross of Golden Delicious and Ingrid Marie also grows in South Tyrol.",
+    "Highly aromatic, with lots of juice and a vivid balance of sweet and tart."),
+  "topaz": note(
+    "A Czech cross of Rubín and Vanda, also found among the apples of South Tyrol.",
+    "Juicy and fragrant, with a tangy streak running through the sweetness."),
+  "idared": note(
+    "An American apple with Jonathan in its family tree. It also grows in northern Italy.",
+    "Juice comes first, followed by a touch of acidity.", "Ida Red"),
+  "pinova": note(
+    "A German cross of Clivia and Golden Delicious. Look for a red flush over yellow skin.",
+    "A firm, crisp break and a particularly strong aroma."),
+  "kanzi": note(
+    "A brand for a Belgian cross of Gala and Braeburn, also grown in South Tyrol.",
+    "A juicy snap, combining Gala sweetness with a Braeburn tang."),
+  "rubens": note(
+    "An Italian cross of Gala and Elstar marketed under the Rubens name.",
+    "Fresh and sweet-tart, with a light spicy note."),
+  "oze-no-kurenai": note(
+    "A large, shapely apple from Gunma that colors well and ripens at the end of summer.",
+    "Its fragrance stands out against a well-balanced mix of sweet and tart."),
+  "benitsuru": note(
+    "A red apple bred in Gunma. Its local season falls between Oze no Kurenai and Gunma Meigetsu.",
+    "A crisp snap and full flavor with just enough tang to give it an edge.", "Benizuru"),
+  "slim-red": note(
+    "The narrow barrel shape is a giveaway. Its Gunma season overlaps that of Gunma Meigetsu.",
+    "A tender skin makes this a good apple to eat whole. The juicy flesh has a clean bite and smooth finish."),
+  "akibae": note(
+    "One of Nagano’s trio with Shinano Sweet and Shinano Gold. A cross of Senshu and Tsugaru, it ripens to a very dark red.",
+    "A firm bite, a full aroma and enough acidity to hold its own against the sweetness."),
+  "arisoo": note(
+    "A neatly shaped Korean apple that develops a fine red color. It also grows in the Yesan trial orchard.",
+    "A pronounced sweetness tempered by moderate acidity, even from the first bite.", "Arisu"),
+  "cameo": note(
+    "Heart-shaped, with vivid stripes over a creamy orange ground. Oregon’s harvest chart also lists it as Carousel.",
+    "Sweet and tangy, with a hint of honey and citrus.", "Carousel"),
+  "ambrosia": note(
+    "A chance discovery at Cawston in British Columbia. Look for a soft pink wash over orange-yellow skin.",
+    "Honeyed and low in acid, with a crisp but gentle bite."),
+  "spartan": note(
+    "Dark red skin helps identify this apple in Ontario’s grower guide.",
+    "Crisp with a light tang. Compare it with low-acid Ambrosia to taste the difference."),
+  "northern-spy": note(
+    "A familiar pie apple in Ontario. Try a few fresh slices before baking the rest.",
+    "Sweet and crisp when fresh. A good choice for comparing raw and baked textures."),
+  "smitten": note(
+    "Developed in New Zealand during the 1990s. Its red and apricot mottling gives way to pale yellow flesh.",
+    "A firm crunch with hints of freshly cut grass and rose water, followed by a clean finish."),
+  "bravo": note(
+    "Dark-skinned ANABP 01 comes from Cripps Red and Royal Gala. Selected fruit is marketed as Bravo in Australia.",
+    "Juicy white flesh with a crisp bite. Slices are slow to brown.", "ANABP 01, Soluna"),
+  "sundowner": note(
+    "Cripps Red came from the Western Australian breeding program. The same cultivar is marketed as Sundowner and Joya.",
+    "A crisp bite with a sweet-tart balance that suits both eating and baking.", "Cripps Red, Joya"),
   qinxiu: note(
     "Like Qincui, Qinxiu comes from Honeycrisp and Nagafu No. 2. Its large cylindrical fruit has smooth yellow-green skin with tiny dots when grown without bags.",
     "Pale yellow flesh gives a crisp, juicy bite. A delicate fragrance follows the balanced sweetness and acidity."),
@@ -378,7 +544,7 @@ const englishNotes = {
 const english = {
   code: "en", label: "English",
   title: "Apple Tree · The Apple Atlas", brand: "Apple Tree", home: "Apple Tree home",
-  description: "Explore a watercolor guide to apples. Search by name, alias or taste in either language or compare apple-growing regions across China.",
+  description: "Explore a watercolor guide to apples. Search by name, alias or taste in either language or compare growing areas worldwide.",
   skip: "Skip to content", nav: "Main navigation", menu: "Navigation menu", catalog: "Apple atlas",
   guide: "Flavor guide", about: "About Apple Tree", random: "Surprise me",
   switchTo: name => "Switch to " + name, close: "Close", top: "Back to top",
@@ -396,9 +562,11 @@ const english = {
   priceMore: n => n + " more " + (n === 1 ? "quote" : "quotes"), originPrice: "At origin", priceSource: "View price source",
   origins: "China map", province: "Province or region", locality: "Growing area", compare: "Compare with",
   world: "All apples worldwide", allProvinces: "All regions", allAreas: "All areas", chooseCompare: "＋ Another area",
-  selectProvince: "Choose a region first", provinceList: "All regions, including those without records", growingAreas: "Where it grows in China",
+  selectProvince: "Choose a region first", provinceList: "All regions, including those without records", growingAreas: "Where it grows",
   examples: "Explore", regionGuide: "Pick a region and a growing area, then choose a second area to compare.",
-  coverage: (p, n) => p + " regions · " + n + " areas",
+  country: "Choose a country", allCountries: "All countries", countryGuide: "Pick a growing area to explore its apples or compare it with another region worldwide.",
+  coverage: (p, n) => p + " countries · " + n + " areas",
+  chinaCoverage: (p, n) => p + " regions · " + n + " areas",
   boundary: "Selected growing areas, orchards and trials with published records. Apples grown in both places count once.",
   noCompare: "Clear comparison", variety: "Cultivar", family: "Cultivar family", trade: "Trade name", areaName: "Regional name",
   type: "Name type", localNames: "Local records", more: n => n + " more",
@@ -426,7 +594,7 @@ const english = {
   aboutSections: count => [
     ["One apple, many names", "The " + count + " entries cover cultivars, families of apples, trade names and regional names. Golden Delicious has several names in Chinese, while Huaniu covers several Delicious cultivars grown in Tianshui. Some names are translated or transliterated for this guide."],
     ["Finding an apple", "Search in English or Chinese. Combine terms with spaces, like “Fuji juicy” or “富士 多汁”. Mix flavor and skin color filters. Searches run on your device, and changing languages keeps your results."],
-    ["Exploring China’s orchards", "Choose a region, then a growing area. Select another area for a comparison. Records include orchards, geographical indications and breeding trials. Coverage is selective. Each harvest date applies only to the place or source shown."],
+    ["Exploring growing areas", "Choose a country or use the China map. Pick a growing area, then compare it with any other area. Records include orchards, geographical indications and breeding trials. Coverage is selective. Each harvest date applies only to the place or source shown."],
     ["Sources and watercolors", "Each entry links to its sources. Harvest times come from local or breeder records. Where reliable dates are unavailable, only a growing area is listed. Ripeness and storage affect flavor. The AI-generated watercolors are for illustration."]
   ],
   tag: key => tagNames[key],

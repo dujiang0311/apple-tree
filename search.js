@@ -13,7 +13,8 @@ const synonyms = [
 // 让“脆甜多汁”和“脆甜 多汁”走同一条查询路径。
 const tastePair = /(脆甜|清脆|香甜|酸甜|低酸|多汁|浓香|绵软|爽脆)(?=脆甜|清脆|香甜|酸甜|低酸|多汁|浓香|绵软|爽脆)/g;
 function normalize(value) {
-  return value.normalize("NFKC").toLowerCase().replace(/[\s·™®._'’‘‑–-]/g, "")
+  return value.normalize("NFKC").normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC")
+    .toLowerCase().replace(/[\s,，·™®._'’‘‑–-]/g, "")
     .replaceAll("蘋", "苹").replaceAll("紅", "红").replaceAll("綠", "绿").replaceAll("黃", "黄")
     .replaceAll("蘭", "兰").replaceAll("蘇", "苏").replaceAll("軟", "软").replaceAll("綿", "绵")
     .replaceAll("苹果", "");
@@ -41,32 +42,50 @@ const tasteTerms = {
 function tokens(query) {
   return query.replace(tastePair, "$1 ")
     .replace(/\b(crisp|sweet|tart)\s*(?:&|and)\s*(sweet|crisp|tart)\b/gi, "$1$2")
-    .replace(/\b(low acid|light crunch|mildly sweet|fine grained|feng county|ji county|ning county|fu county|inner mongolia|hong kong)\b/gi, match => normalize(match))
+    .replace(/\b(low acid|light crunch|mildly sweet|fine grained)\b/gi, match => normalize(match))
     .split(/[\s,，、+&]+/).map(normalize)
     .filter(term => term && !/^apples?$/.test(term));
 }
 
 // Recognize a place before searching for flavors. The same fruit can occur in
 // several places, but every location term must match the same place record.
-function indexRegions(provinces) {
-  const entries = provinces.flatMap(province => province.areas.map(area => {
-    const aliases = [area.id, ...Object.values(area.names), ...area.aliases];
-    const keys = [...aliases, ...Object.values(province.names),
-      ...aliases.map(alias => province.names["zh-CN"] + alias)];
-    return {area, keys: new Set(keys.map(normalize))};
-  }));
-  const known = new Set(entries.flatMap(item => [...item.keys]));
-  for (const parent of provinces) {
-    for (const name of Object.values(parent.names)) known.add(normalize(name));
+function indexRegions(groups) {
+  const known = new Set();
+  const entries = [];
+  for (const group of groups) {
+    const parents = [group.id, ...Object.values(group.names), ...(group.aliases || [])];
+    if (group.id === "macau") parents.push("Macau");
+    if (group.id === "taiwan") parents.push("台灣");
+    const chinaGroup = group.country === "china";
+    if (chinaGroup) parents.push("中国", "中國", "China", "PRC", "中国" + group.names["zh-CN"]);
+    for (const alias of parents) known.add(normalize(alias));
+    for (const area of group.areas) {
+      const names = [area.id, ...Object.values(area.names), ...area.aliases];
+      const keys = new Set([...parents, ...names].map(normalize));
+      for (const name of names.filter(n => /^[\u4e00-\u9fff]+$/.test(n))) {
+        const full = group.names["zh-CN"] + name;
+        keys.add(full);
+        if (chinaGroup) { keys.add("中国" + name); keys.add("中国" + full); }
+      }
+      entries.push({area, keys});
+      for (const key of keys) known.add(key);
+    }
   }
-  const cnPrefixes = [...known].filter(word => /^[\u4e00-\u9fff]{2,}$/.test(word)).sort((a,b) => b.length - a.length);
+  const prefixes = [...known].filter(word => /^[\u4e00-\u9fff]{2,}$/.test(word)).sort((a,b) => b.length - a.length);
   function parse(query) {
     const placeWords = [], terms = [];
-    for (const term of tokens(query)) {
+    const parts = tokens(query);
+    for (let i = 0; i < parts.length; i++) {
+      // A name like “Hawke’s Bay” or “Hood River Valley, Oregon” is one location.
+      let term = parts[i];
+      for (let end = Math.min(parts.length, i+6); end > i+1; end--) {
+        const candidate = parts.slice(i,end).join("");
+        if (known.has(candidate)) { term = candidate; i = end - 1; break; }
+      }
       if (known.has(term)) { placeWords.push(term); continue; }
-      const plain = term.replace(/特别行政区|维吾尔自治区|回族自治区|自治区|[省市县区]/g, "");
+      const plain = term.replace(/特别行政区|维吾尔自治区|回族自治区|壮族自治区|自治区|[省市县区]/g, "");
       if (known.has(plain)) { placeWords.push(plain); continue; }
-      const first = cnPrefixes.find(name => plain.startsWith(name));
+      const first = prefixes.find(name => plain.startsWith(name));
       if (!first) { terms.push(term); continue; }
       placeWords.push(first);
       if (plain.length > first.length) terms.push(plain.slice(first.length));
@@ -79,8 +98,8 @@ function indexRegions(provinces) {
   return parse;
 }
 
-function buildSearch(apples, locales = [], provinces = []) {
-  const parsePlaces = indexRegions(provinces);
+function buildSearch(apples, locales = [], groups = []) {
+  const parsePlaces = indexRegions(groups);
   const index = apples.map(apple => ({
     apple,
     names: [apple.name, apple.english, ...apple.aliases.split("、"),

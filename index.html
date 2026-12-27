@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcfaf2">
-  <meta name="description" content="翻开苹果树的水彩图鉴，按中英文名字、产地或口感，了解 60 个苹果条目，也可以对照中国各地果园里的苹果。">
+  <meta name="description" content="翻开苹果树的水彩图鉴，按中英文名字、产地或口感，了解 96 个苹果条目，也可以对照世界各地果园里的苹果。">
   <title>苹果树 · 苹果品种图鉴</title>
   <link rel="icon" href="./assets/apple.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/mashan.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=61">
-  <script defer src="./orchard.js?v=61"></script>
-  <script defer src="./regions.js?v=61"></script>
-  <script defer src="./china-map.js?v=61"></script>
-  <script defer src="./prices.js?v=61"></script>
-  <script defer src="./search.js?v=61"></script>
-  <script defer src="./locales/zh-CN.js?v=61"></script>
-  <script defer src="./locales/en.js?v=61"></script>
-  <script defer src="./app.js?v=61"></script>
+  <link rel="stylesheet" href="./style.css?v=96">
+  <script defer src="./orchard.js?v=96"></script>
+  <script defer src="./regions.js?v=96"></script>
+  <script defer src="./china-map.js?v=96"></script>
+  <script defer src="./prices.js?v=96"></script>
+  <script defer src="./search.js?v=96"></script>
+  <script defer src="./locales/zh-CN.js?v=96"></script>
+  <script defer src="./locales/en.js?v=96"></script>
+  <script defer src="./app.js?v=96"></script>
 </head>
 <body>
   <a class="skip" href="#content" data-text="skip">跳到正文</a>
@@ -60,16 +60,18 @@
       </div>
     </section>
     <section class="wrap collection" id="guide" data-aria="catalog" aria-label="品种图鉴">
-      <section class="origins" data-aria="origins" aria-label="中国苹果产区">
+      <section class="origins" data-aria="growingAreas" aria-label="全球苹果产区">
         <div class="placebar">
           <button class="origin-toggle" data-action="origins" aria-controls="regional" aria-expanded="false"><span data-icon="map"></span><span data-text="origins">中国地图</span><span data-icon="down"></span></button>
+          <label class="country-picker"><span data-icon="globe"></span><select id="country" data-aria="country"></select></label>
           <div id="popular"></div>
           <span id="coverage"></span>
           <button id="all-world" data-action="world" data-text="world" hidden>返回全部苹果</button>
         </div>
         <div id="regional" hidden>
+          <div id="foreign-summary" hidden></div>
           <div id="pickers">
-            <label><span data-text="province">省区市</span><select id="province" data-aria="province"></select></label>
+            <label id="province-label"><span data-text="province">省区市</span><select id="province" data-aria="province"></select></label>
             <label><span data-text="locality">代表产地</span><select id="area" data-aria="locality"></select></label>
             <label id="compare-label"><span data-text="compare">对照产地</span><select id="compare" data-aria="compare"></select></label>
           </div>

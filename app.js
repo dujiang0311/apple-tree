@@ -31,7 +31,7 @@ function getPreference() {
 const linkedLanguage = languageFor(new URL(location.href).searchParams.get("lang"));
 let lang = linkedLanguage || getPreference() || chinese;
 let explicitLanguage = Boolean(linkedLanguage);
-const findApples = buildSearch(apples, languages, provinces);
+const findApples = buildSearch(apples, languages, placeGroups);
 const field = $("#query");
 const colorSelect = $("#color");
 const modal = $("#modal");
@@ -41,10 +41,12 @@ let previousFocus = null;
 let openedHere = false;
 let lastRandom = "";
 
+const byCountry = new Map(countries.map(c => [c.id, c]));
 const byProvince = new Map(provinces.map(province => [province.id, province]));
 const byArea = new Map(regions.map(area => [area.id, area]));
 const placeName = record => record.names[lang.code];
-let provinceId = "", areaId = "", compareId = "", browseChina = false;
+const groupOf = area => byProvince.get(area.province) || byCountry.get(area.country);
+let countryId = "", provinceId = "", areaId = "", compareId = "";
 
 function readRegions(params = new URL(location.href).searchParams) {
   const place = params.get("region");
@@ -53,12 +55,12 @@ function readRegions(params = new URL(location.href).searchParams) {
   areaId = area?.id || "";
   const other = byArea.get(params.get("compare"));
   compareId = area && other && area !== other ? other.id : "";
-  browseChina = Boolean(provinceId) || place === "china";
+  countryId = area?.country || (provinceId ? "china" : byCountry.get(place)?.id || "");
 }
 function selectedAreas() {
-  if (!browseChina) return null;
+  if (!countryId) return null;
   if (areaId) return [byArea.get(areaId), byArea.get(compareId)].filter(Boolean);
-  return byProvince.get(provinceId)?.areas || regions;
+  return byProvince.get(provinceId)?.areas || byCountry.get(countryId).areas;
 }
 function changeRegions(place = "", compare = "", focusArea = false) {
   const url = new URL(location.href);
@@ -81,7 +83,7 @@ function placeOptions(items) {
 function regionNote(area) {
   const list = area.varieties.map(id => apples.find(apple => apple.id === id));
   return '<section class="region-note"><h3>' + placeName(area) + '<small>' +
-    placeName(byProvince.get(area.province)) + '</small></h3><p>' + area.notes[lang.code] +
+    placeName(groupOf(area)) + '</small></h3><p>' + area.notes[lang.code] +
     '</p><div class="local-apples">' + list.map(apple =>
       '<a href="#apple/' + apple.id + '">' + lang.entry(apple).name + '</a>').join("") +
     '</div><div class="sources">' + area.sources.map(reference).join("") + '</div></section>';
@@ -104,9 +106,11 @@ function showMap(current) {
     button.setAttribute("aria-pressed", String(province.id === provinceId));
     button.title = province.areas.length ? placeName(province) : lang.noArea;
   }
-  const areas = current?.areas || regions;
+  const primary = byArea.get(areaId);
+  const areas = primary ? [primary] : current?.areas || china.areas;
   const ids = new Set(areas.flatMap(a => a.varieties));
-  const heading = '<h3>' + (current ? placeName(current) : lang.mapAll) + '</h3>';
+  const heading = '<h3>' + (current ? placeName(current) : lang.mapAll) +
+    (primary ? ' · ' + placeName(primary) : '') + '</h3>';
   const sample = current && prices.find(p => areas.some(a => a.id === p.area));
   const example = sample ? '<div class="map-quote"><b>' +
     lang.entry(apples.find(a => a.id === sample.apple)).name + ' · ' + priceRange(sample) + lang.priceUnits +
@@ -121,17 +125,33 @@ function showMap(current) {
     : '<p>' + lang.noArea + '</p><small>' + lang.noAreaHelp + '</small>');
 }
 function showRegions() {
-  const current = byProvince.get(provinceId);
-  $(".origin-toggle").setAttribute("aria-expanded", String(browseChina));
-  $("#regional").hidden = !browseChina;
-  $("#all-world").hidden = !browseChina;
-  $("#coverage").textContent = lang.coverage(provinces.filter(p => p.areas.length).length, regions.length);
-  $("#popular").innerHTML = ["shaanxi","shandong","gansu","xinjiang"].map(id => placeButton(byProvince.get(id))).join("");
-  $("#popular").hidden = browseChina;
-  if (!browseChina) return;
-  showMap(current);
-  $("#province").innerHTML = '<option value="">' + lang.allProvinces + '</option>' + placeOptions(provinces);
-  $("#province").value = provinceId;
+  const domestic = countryId === "china";
+  const country = byCountry.get(countryId);
+  const current = domestic ? byProvince.get(provinceId) : country;
+  $(".origin-toggle").setAttribute("aria-expanded", String(domestic));
+  $("#regional").hidden = !country;
+  $("#all-world").hidden = !country;
+  $("#country").innerHTML = '<option value="">' + lang.allCountries + '</option>' + placeOptions(countries);
+  $("#country").value = countryId;
+  $("#coverage").textContent = domestic
+    ? lang.chinaCoverage(provinces.filter(p => p.areas.length).length, china.areas.length)
+    : lang.coverage(countries.length, regions.length);
+  $("#popular").innerHTML = [byProvince.get("shaanxi"), ...["japan","usa","new-zealand","italy"].map(id => byCountry.get(id))].map(placeButton).join("");
+  $("#popular").hidden = Boolean(country);
+  if (!country) return;
+  $("#china-map").hidden = !domestic;
+  $("#province-label").hidden = !domestic;
+  $("#price-guide").hidden = !selectedAreas().some(a => a.province);
+  $("#foreign-summary").hidden = domestic;
+  if (domestic) {
+    showMap(current);
+    $("#province").innerHTML = '<option value="">' + lang.allProvinces + '</option>' + placeOptions(provinces);
+    $("#province").value = provinceId;
+  } else {
+    const total = new Set(country.areas.flatMap(a => a.varieties)).size;
+    $("#foreign-summary").innerHTML = '<h3>' + placeName(country) + '</h3><span>' +
+      lang.mapSummary(country.areas.length, total) + '</span>';
+  }
   $("#area").innerHTML = '<option value="">' + (current ? (current.areas.length ? lang.allAreas : lang.noArea) : lang.selectProvince) + '</option>' +
     (current ? placeOptions(current.areas) : "");
   $("#area").disabled = !current?.areas.length;
@@ -139,35 +159,42 @@ function showRegions() {
   $("#compare-label").hidden = !areaId;
   if (areaId) {
     $("#compare").innerHTML = '<option value="">' + (compareId ? lang.noCompare : lang.chooseCompare) +
-      '</option>' + provinces.map(province => {
-        const items = province.areas.filter(item => item.id !== areaId);
+      '</option>' + placeGroups.map(group => {
+        const items = group.areas.filter(item => item.id !== areaId);
         if (!items.length) return "";
-        return '<optgroup label="' + placeName(province) + '">' + placeOptions(items) + '</optgroup>';
+        const label = (group.country === "china" ? lang.mapAll + " · " : "") + placeName(group);
+        return '<optgroup label="' + label + '">' + placeOptions(items) + '</optgroup>';
       }).join("");
     $("#compare").value = compareId;
     $("#regional-notes").innerHTML = '<div class="place-notes">' + selectedAreas().map(regionNote).join("") + '</div>';
   } else {
     const list = current?.areas || provinces.filter(p => p.areas.length);
-    $("#regional-notes").innerHTML = list.length ? '<p>' + lang.regionGuide + '</p><div class="place-links">' +
-      list.map(placeButton).join("") + '</div>' : "";
+    $("#regional-notes").innerHTML = list.length ? '<p>' + (domestic ? lang.regionGuide : lang.countryGuide) +
+      '</p><div class="place-links">' + list.map(placeButton).join("") + '</div>' : "";
   }
 }
 function showPlaceMatches(query) {
   const matches = findApples.locations(query);
   const box = $("#found-places");
-  box.hidden = !matches?.length || browseChina;
+  box.hidden = !matches?.length || Boolean(countryId);
   if (box.hidden) return;
-  const parent = byProvince.get(matches[0].province);
-  const items = matches.length === parent.areas.length && matches.every(place => place.province === parent.id)
+  const parent = groupOf(matches[0]);
+  const items = matches.length === china.areas.length && matches.every(a => a.province)
+    ? [china, ...provinces.filter(p => p.areas.length)]
+    : matches.length === parent.areas.length && matches.every(place => groupOf(place) === parent)
     ? [parent, ...matches] : matches;
   box.innerHTML = '<span>' + lang.examples + '</span>' + items.map(placeButton).join("");
 }
+$("#country").onchange = event => {
+  if (findApples.locations(field.value)) field.value = "";
+  changeRegions(event.target.value);
+};
 $("#province").onchange = event => pickProvince(event.target.value);
-$("#area").onchange = event => changeRegions(event.target.value || provinceId, compareId);
+$("#area").onchange = event => changeRegions(event.target.value || provinceId || countryId, compareId);
 $("#compare").onchange = event => changeRegions(areaId, event.target.value);
 
 function locationLabel(apple) {
-  if (!browseChina) return "";
+  if (!countryId) return "";
   const places = selectedAreas().filter(area => area.varieties.includes(apple.id));
   const labels = places.slice(0, 2).map(placeName);
   if (places.length > 2) labels.push(lang.more(places.length - 2));
@@ -178,10 +205,14 @@ function localRecords(apple) {
   const records = regions.filter(record => record.varieties.includes(apple.id));
   if (!records.length) return "";
   return '<details class="growing-areas"><summary>' + lang.growingAreas + ' (' + records.length +
-    ')</summary><div class="place-links">' + records.map(record => {
-      const url = '?lang=' + lang.code + '&amp;region=' + record.id + '#guide';
-      return '<a href="' + url + '">' + placeName(record) + '</a>';
-    }).join("") + '</div></details>';
+    ')</summary>' + countries.map(country => {
+      const list = records.filter(record => record.country === country.id);
+      if (!list.length) return "";
+      return '<h4>' + placeName(country) + '</h4><div class="place-links">' + list.map(record => {
+        const url = '?lang=' + lang.code + '&amp;region=' + record.id + '#guide';
+        return '<a href="' + url + '">' + placeName(record) + '</a>';
+      }).join("") + '</div>';
+    }).join("") + '</details>';
 }
 
 function nextLanguage() { return languages[(languages.indexOf(lang) + 1) % languages.length]; }
@@ -237,7 +268,7 @@ function switchLanguage() {
 }
 
 function painting(apple) {
-  const sheet = ["apples", "garden", "world", "harvest", "parks"][Math.floor(apple.paint / 12)];
+  const sheet = ["apples", "garden", "world", "harvest", "parks", "north", "europe", "pacific"][Math.floor(apple.paint / 12)];
   const x = apple.paint % 4 * (100 / 3);
   const y = Math.floor((apple.paint % 12) / 4) * 50;
   return '<span class="fruit ' + sheet + '" role="img" aria-label="' + lang.picture(lang.entry(apple).name) + '" style="background-position:' + x + '% ' + y + '%"></span>';
@@ -252,8 +283,11 @@ function names(copy, dialog = false) {
   return (dialog ? '<h2 id="dialog-title">' : '<h2>') + copy.name + '</h2><i lang="' +
     copy.subtitleLang + '">' + copy.subtitle + '</i>';
 }
+function hasChineseRecord(apple) {
+  return selectedAreas()?.some(a => a.province && a.varieties.includes(apple.id));
+}
 function priceCard(apple) {
-  if (!browseChina) return "";
+  if (!hasChineseRecord(apple)) return "";
   const local = priceSamples(apple.id, selectedAreas());
   const p = local[0];
   if (!p) return '<span class="price compact missing">' + lang.noLocalPrice + '</span>';
@@ -270,7 +304,7 @@ function priceDetails(apple) {
       '</strong><span>' + lang.channels[p.channel] + ' · ' + p.date + '</span><span>' + p.labels[lang.code] +
       '</span><span class="sources">' + reference(p.source) + '</span></div>').join("");
   }
-  if (!all.length) return '<p class="price-empty">' + lang.priceTitle + ' · ' + lang.noPrice + '</p>';
+  if (!all.length || (countryId && !hasChineseRecord(apple))) return '<p class="price-empty">' + lang.priceTitle + ' · ' + lang.noPrice + '</p>';
   return '<section class="prices"><h3>' + lang.priceTitle + '</h3><p>' + lang.priceGuide + '</p>' +
     (stores.length ? '<h4>' + lang.retailInfo + '</h4>' + rows(stores) : '') +
     '<h4>' + lang.originPrice + '</h4>' + (local.length ? rows(local) : '<p>' + lang.noLocalPrice + '</p>') + '</section>';
@@ -292,7 +326,7 @@ function render() {
   document.querySelectorAll("[data-filter]").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.filter === selected));
   });
-  const location = areaId ? selectedAreas().map(placeName).join(" + ") : provinceId ? placeName(byProvince.get(provinceId)) : browseChina ? lang.origins : "";
+  const location = areaId ? selectedAreas().map(placeName).join(" + ") : provinceId ? placeName(byProvince.get(provinceId)) : countryId ? placeName(byCountry.get(countryId)) : "";
   const criteria = [location, query && "“" + query + "”", selected && lang.tag(selected), lang.colors[color]].filter(Boolean);
   $("#active").hidden = !criteria.length;
   $("#active span").textContent = criteria.join("  ·  ");
@@ -308,7 +342,7 @@ function searchFor(query = "", flavor = "") {
   field.value = query;
   selected = flavor;
   colorSelect.value = "";
-  if (browseChina) changeRegions();
+  if (countryId) changeRegions();
   else render();
 }
 function showResults() {
@@ -340,7 +374,7 @@ function detail(apple) {
   const position = pool.indexOf(apple);
   const copy = lang.entry(apple);
   const category = apple.id === "huaniu" ? lang.areaName : apple.id === "fuji" ? lang.family :
-    ["pink-lady","jazz","envy","rockit","cosmic-crisp","opal"].includes(apple.id) ? lang.trade : lang.variety;
+    ["pink-lady","jazz","envy","rockit","cosmic-crisp","opal","hoshi-no-kinka","kanzi","rubens","snowsweet","frostbite","zestar","smitten","bravo","sundowner"].includes(apple.id) ? lang.trade : lang.variety;
   const typeRow = '<p class="alias"><b>' + lang.type + '</b>' + category + '</p>';
   const aliasRow = copy.aliases ? '<p class="alias"><b>' + lang.aliases + '</b>' + copy.aliases + '</p>' : "";
   function neighbor(delta) {
@@ -418,9 +452,9 @@ function dismiss() {
 }
 window.addEventListener("popstate", () => {
   syncLanguageLink();
-  const oldSelection = [provinceId, areaId, compareId, browseChina].join("/");
+  const oldSelection = [countryId, provinceId, areaId, compareId].join("/");
   if (location.protocol !== "file:") readRegions();
-  if (oldSelection !== [provinceId, areaId, compareId, browseChina].join("/")) {
+  if (oldSelection !== [countryId, provinceId, areaId, compareId].join("/")) {
     showRegions();
     render();
   }
@@ -454,7 +488,7 @@ document.addEventListener("click", event => {
   else if (action.place) {
     if (findApples.locations(field.value)) field.value = "";
     changeRegions(action.place, "", true);
-  } else if (action.action === "origins") changeRegions(browseChina ? "" : "china", "", !browseChina);
+  } else if (action.action === "origins") changeRegions(countryId === "china" ? "" : "china", "", countryId !== "china");
   else if (action.action === "world") searchFor();
   else if (action.filter !== undefined) {
     selected = selected === action.filter ? "" : action.filter;

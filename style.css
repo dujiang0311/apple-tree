@@ -479,7 +479,7 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
 #map-focus:not(:empty) + span { display: none }
 #map-help,#map-result small { display: block; font-size: 13px; line-height: 1.7; color: #6d6958; margin-top: 6px }
 #map-result { margin: 15px 0; padding: 18px; border-radius: 15px; background: #f6f4e8 }
-#map-result h3 { margin-bottom: 8px; font-size: 28px; color: var(--ink) }
+#map-result h3 { overflow-wrap: anywhere; margin-bottom: 8px; font-size: 28px; color: var(--ink) }
 #map-result p { font-size: 15px }
 #map-result .local-apples { margin-top: 14px }
 #map-result .local-apples a { background: #fffdf7; padding: 6px 12px }
@@ -516,3 +516,50 @@ h1:lang(en) { font: bold clamp(48px,4.7vw,80px)/1.28 var(--serif); letter-spacin
 .map-quote b { font-size: 15px; color: #964027 }
 .map-quote a { color: #4b6038; text-decoration: underline; text-underline-offset: 3px; width: fit-content }
 #cards:focus { outline: none }
+.north { background-image: url("./assets/north.webp") }
+.europe { background-image: url("./assets/europe.webp") }
+.pacific { background-image: url("./assets/pacific.webp") }
+.country-picker { display: inline-flex; flex: 0 1 auto; min-width: 0; position: relative; align-items: center; color: #405835 }
+.country-picker > span { position: absolute; left: 12px; display: flex; font-size: 16px; pointer-events: none }
+.country-picker select { background: #f1f1e3; border: 1px solid #dcdcc7; border-radius: 30px; min-height: 41px; width: 154px; min-width: 0; padding: 6px 10px 6px 36px; color: inherit; font-weight: 600; font-size: 16px; cursor: pointer }
+:lang(en) .country-picker select { width: 204px }
+#foreign-summary { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 12px 0 18px; color: #6a6e54; font-size: 14px }
+#foreign-summary h3 { color: var(--ink); font-size: clamp(23px,2.5vw,30px) }
+.growing-areas h4 { font-size: 14px; margin: 15px 0 6px; color: var(--ink) }
+.growing-areas .place-links { margin-top: 5px }
+#pickers label { min-width: 0 }
+#pickers select { min-width: 0; max-width: 100% }
+.card i, .card h2, .region-note h3,.detail-name h2,.detail-name i { overflow-wrap: anywhere }
+#popular { flex-wrap: wrap; gap: 5px 18px }
+#coverage,#all-world,.origin-toggle { flex: 0 0 auto }
+@media (max-width:1080px) {
+  #popular button:nth-child(n+4) { display:none }
+  :lang(en) #popular button:nth-child(n+3) { display:none }
+  .placebar { gap: 12px }
+}
+@media (max-width:840px) {
+  #popular { display: none }
+}
+@media (max-width:700px) {
+  .placebar { flex-wrap: wrap; gap: 2px 7px; justify-content: flex-start }
+  #all-world { margin-left: auto }
+  .country-picker select, :lang(en) .country-picker select { width: auto; max-width: calc(100vw - 160px); min-height: 39px; padding-left: 32px }
+  .country-picker > span { left: 10px }
+  #pickers:has(#province-label[hidden]) { grid-template-columns: minmax(0,1fr) }
+  #pickers:has(#province-label[hidden]) label { flex-direction: row; align-items: center; gap: 10px }
+  #pickers:has(#province-label[hidden]) #area { flex: 1 }
+  #foreign-summary { padding: 8px 0 12px; gap: 5px 10px }
+  #coverage { text-align: right }
+  :lang(en) #coverage { display: none }
+  :lang(en) .placebar { justify-content: space-between }
+}
+@media (max-width:425px) {
+  #coverage { display: none }
+  .placebar { justify-content: space-between }
+  :lang(en) #all-world { flex-basis: 100%; text-align:right }
+}
+@media (max-width:369px) {
+  #all-world { flex-basis: 100%; text-align: right }
+  .country-picker select, :lang(en) .country-picker select { padding-left: 6px; max-width: calc(100vw - 158px) }
+  .country-picker > span { display: none }
+}

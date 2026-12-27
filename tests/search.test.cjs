@@ -3,8 +3,8 @@ const assert = require("node:assert/strict");
 const { apples, references } = require("../orchard.js");
 const en = require("../locales/en.js");
 const zh = require("../locales/zh-CN.js");
-const {provinces, regions} = require("../regions.js");
-const find = require("../search.js")(apples, [zh,en], provinces);
+const {provinces, regions, countries, china, placeGroups} = require("../regions.js");
+const find = require("../search.js")(apples, [zh,en], placeGroups);
 
 test("图鉴编号、插图和页面标识一一对应，每项均有来源和说明", () => {
   for (const key of ["number", "id", "name", "paint"]) {
@@ -50,7 +50,7 @@ test("筛选取交集，空条件显示全部，未知输入返回空列表", ()
   assert.equal(find("不存在的品种").length, 0);
 });
 test("中英文条目、风味和产区资料均已翻译，原有分享链接可用", () => {
-  assert.equal(apples.length, 60);
+  assert.equal(apples.length, 96);
   assert.equal(apples[0].id, "fuji");
   assert.equal(apples[35].id, "cortland");
   assert.equal(apples[47].id, "sweet-sixteen");
@@ -79,10 +79,10 @@ test("中英文条目、风味和产区资料均已翻译，原有分享链接�
 
 test("地区和别名不会重复计数，国家、省区、产地、叠加筛选和换区", () => {
   assert.equal(provinces.length, 34);
-  assert.equal(regions.length, 62);
-  assert.equal(new Set([...regions, ...provinces].map(a => a.id)).size, regions.length + provinces.length);
+  assert.equal(regions.length, 104);
+  assert.equal(new Set([...regions, ...provinces, ...countries].map(a => a.id)).size, regions.length + provinces.length + countries.length);
   const ids = list => list.map(a => a.id).sort();
-  for (const province of provinces) {
+  for (const province of [...provinces, ...countries]) {
     const expected = ids(find("", "", "", province.areas));
     for (const query of Object.values(province.names)) assert.deepEqual(ids(find(query)), expected, query);
   }
@@ -95,7 +95,7 @@ test("地区和别名不会重复计数，国家、省区、产地、叠加筛�
       assert.deepEqual(ids(find(term, "", "", [area])), [...area.varieties].sort(), term);
     }
   }
-  assert.equal(find("", "", "", regions).length, 37);
+  assert.equal(find("", "", "", china.areas).length, 38);
   const pair = regions.filter(a => ["luochuan", "qixia"].includes(a.id));
   assert.deepEqual(ids(find("", "", "", pair)), ["fuji", "qincui", "ruixianghong", "ruixue"]);
   assert.deepEqual(ids(find("", "脆甜", "红色", pair)), ["fuji", "qincui"]);
@@ -123,4 +123,33 @@ test("英文、中文与混合风味词检索", () => {
     "Weihai Gold": "venus-gold", "内蒙古 鸡心果": "saiwaihong"
   })) assert.equal(find(query)[0]?.id, id, query);
   assert.deepEqual(find("no-such-apple"), []);
+});
+test("国家到产地支持双语、多个单词、重音、别名及口感叠加", () => {
+  assert.equal(countries.length,21);
+  assert.equal(china.areas.length,63);
+  assert.equal(new Set(regions.flatMap(a=>a.varieties)).size,apples.length);
+  for (const country of countries) {
+    const ids = country.areas.map(a => a.id);
+    assert.ok(ids.length > 0);
+    assert.equal(ids.length,new Set(ids).size);
+    for (const a of country.areas) assert.equal(a.country,country.id);
+    for (const name of [...Object.values(country.names),...country.aliases]) {
+      assert.deepEqual(find.locations(name).map(a=>a.id),ids,name);
+    }
+  }
+  for (const [query, id] of Object.entries({
+    "日本青森黄王":"kiou", "日本 青森 脆甜 土岐":"toki", "USA New York Fuji":"fuji",
+    "青森县 星の金貨":"hoshi-no-kinka", "意大利南蒂罗尔 皮诺娃":"pinova", "South Tyrol Kanzi":"kanzi",
+    "New Zealand Hawkes Bay Jazz":"jazz", "美国明尼苏达 早星":"zestar", "澳大利亚 Bravo":"bravo",
+    "South Korea Arisu":"arisoo", "Brazil Sao Joaquim Gala":"gala", "Grójec Idared":"idared",
+    "South Africa Fuji":"fuji", "United Kingdom Discovery":"discovery", "加拿大 安大略省 Spartan":"spartan",
+    "Hood River Valley Oregon Cameo":"cameo", "中国台湾梨山富士":"fuji"
+  })) assert.equal(find(query)[0]?.id,id,query);
+  assert.deepEqual(find("Japan 洛川"),[]);
+  assert.deepEqual(find("France Aomori"),[]);
+  assert.deepEqual(find("上海"),[]);
+  const pair = regions.filter(a=>["aomori","luochuan"].includes(a.id));
+  assert.equal(find("", "", "", pair).length,18);
+  assert.deepEqual(find("Fuji", "", "", pair).map(a=>a.id),["fuji"]);
+  assert.deepEqual(find("Aomori", "", "", china.areas),[]);
 });
